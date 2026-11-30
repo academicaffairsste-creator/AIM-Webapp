@@ -1,0 +1,67 @@
+/* Hover chỉ cho chuột + giảm chuyển động (phải nạp sau các file trên) */
+
+/* ---------- Hover chỉ cho chuột ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a:hover {
+    color: var(--text);
+  }
+  .nav-search:hover,
+  .nav-icon:hover {
+    color: var(--text);
+    border-color: var(--line-strong);
+  }
+  .svc-card:hover {
+    border-color: var(--amber);
+  }
+  .svc-card:hover .svc-title svg,
+  .link-arrow:hover svg {
+    transform: translateX(4px);
+  }
+  .btn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+  .btn.primary:hover {
+    background-color: var(--amber-hi);
+    border-color: var(--amber-hi);
+  }
+  tbody tr.click:hover {
+    background: rgba(170, 190, 225, 0.05);
+  }
+  .row-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ---------- Giảm chuyển động: bỏ dịch chuyển, giữ mờ dần ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title,
+  .hero-sub,
+  .hero-rule,
+  .svc > li {
+    animation: fade-only 200ms ease both;
+    animation-delay: 0ms;
+  }
+  dialog.sheet.side,
+  dialog.sheet.center,
+  .toast {
+    transform: none !important;
+  }
+  .skeleton {
+    animation: none;
+  }
+  .svc-title svg,
+  .link-arrow svg {
+    transition: none;
+  }
+  /* bánh lái: vẫn đổi vị trí (cho biết trạng thái) nhưng không quay */
+  .helm-knob,
+  .helm-knob svg,
+  .mode-auto svg {
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .helm.is-dark .helm-knob svg,
+  .mode-auto[aria-pressed='true'] svg {
+    transform: none;
+  }
+}

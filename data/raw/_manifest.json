@@ -1,0 +1,196 @@
+{
+  "generated_at": "2026-11-26T12:00:34.518Z",
+  "source": "web app – đồng bộ từ trình duyệt",
+  "model": "star schema – dim_* (mô tả) / fact_* (sự kiện); khoá nối *_key",
+  "tables": [
+    {
+      "file": "dim_date.csv",
+      "kind": "dim",
+      "rows": 207,
+      "columns": [
+        "date_key",
+        "date",
+        "day",
+        "month",
+        "quarter",
+        "year",
+        "weekday",
+        "is_weekend",
+        "week_of_year"
+      ],
+      "description": "Lịch (ngày, tháng, quý, thứ, cuối tuần)"
+    },
+    {
+      "file": "dim_category.csv",
+      "kind": "dim",
+      "rows": 10,
+      "columns": [
+        "category_key",
+        "category_code",
+        "category_name"
+      ],
+      "description": "Nhóm hàng"
+    },
+    {
+      "file": "dim_supplier.csv",
+      "kind": "dim",
+      "rows": 26,
+      "columns": [
+        "supplier_key",
+        "supplier_name",
+        "region",
+        "base_discount_pct",
+        "volume_threshold_qty",
+        "volume_bonus_pct",
+        "promo_months",
+        "promo_bonus_pct",
+        "payment_days"
+      ],
+      "description": "Nhà cung cấp + chính sách chiết khấu"
+    },
+    {
+      "file": "dim_product.csv",
+      "kind": "dim",
+      "rows": 86,
+      "columns": [
+        "product_key",
+        "sku",
+        "barcode",
+        "product_name",
+        "brand",
+        "category_key",
+        "supplier_key",
+        "unit",
+        "standard_cost",
+        "list_price",
+        "shelf_life_days",
+        "lead_time_days",
+        "lead_time_std_days",
+        "order_multiple",
+        "storage"
+      ],
+      "description": "Sản phẩm (SKU) – thương hiệu, quy cách, giá vốn, giá niêm yết, hạn dùng, lead time"
+    },
+    {
+      "file": "dim_transport_mode.csv",
+      "kind": "dim",
+      "rows": 3,
+      "columns": [
+        "mode_key",
+        "mode_code",
+        "mode_name"
+      ],
+      "description": "Phương thức vận tải Air/Road/Sea"
+    },
+    {
+      "file": "dim_lane.csv",
+      "kind": "dim",
+      "rows": 11,
+      "columns": [
+        "lane_key",
+        "lane_code",
+        "mode_key",
+        "direction",
+        "origin",
+        "destination",
+        "distance_km",
+        "standard_transit_days",
+        "international",
+        "weekly_departures"
+      ],
+      "description": "Tuyến vận tải"
+    },
+    {
+      "file": "fact_inventory_movement.csv",
+      "kind": "fact",
+      "rows": 15198,
+      "columns": [
+        "movement_id",
+        "date_key",
+        "product_key",
+        "movement_type",
+        "quantity",
+        "unit_cost",
+        "movement_value",
+        "document_ref",
+        "partner",
+        "created_by"
+      ],
+      "description": "Phiếu nhập/xuất kho (mỗi dòng 1 phiếu)"
+    },
+    {
+      "file": "fact_purchase.csv",
+      "kind": "fact",
+      "rows": 615,
+      "columns": [
+        "purchase_line_id",
+        "date_key",
+        "product_key",
+        "supplier_key",
+        "quantity",
+        "list_price",
+        "discount_pct",
+        "gross_amount",
+        "discount_amount",
+        "net_amount",
+        "document_ref"
+      ],
+      "description": "Dòng mua hàng: giá niêm yết, % chiết khấu, tiền giảm, thành tiền"
+    },
+    {
+      "file": "fact_shipment.csv",
+      "kind": "fact",
+      "rows": 1147,
+      "columns": [
+        "shipment_id",
+        "mode_key",
+        "lane_key",
+        "direction",
+        "depart_date_key",
+        "eta_date_key",
+        "arrived_date_key",
+        "status",
+        "units",
+        "weight_kg",
+        "goods_value",
+        "total_cost"
+      ],
+      "description": "Chuyến vận tải (dữ liệu mẫu suy ra từ phiếu)"
+    },
+    {
+      "file": "fact_shipment_cost.csv",
+      "kind": "fact",
+      "rows": 6776,
+      "columns": [
+        "shipment_id",
+        "cost_type",
+        "cost_label",
+        "amount"
+      ],
+      "description": "Chi phí từng chuyến theo loại phí"
+    },
+    {
+      "file": "fact_inventory_snapshot.csv",
+      "kind": "fact",
+      "rows": 86,
+      "columns": [
+        "snapshot_date_key",
+        "product_key",
+        "on_hand",
+        "stock_value",
+        "avg_daily_demand",
+        "days_on_hand",
+        "turnover_per_year",
+        "avg_stock_age_days",
+        "safety_stock",
+        "reorder_point",
+        "suggested_order_qty",
+        "movement_class",
+        "abc_class",
+        "status",
+        "alert_codes"
+      ],
+      "description": "Ảnh chụp tồn kho & chỉ số theo SKU tại ngày xuất dữ liệu"
+    }
+  ]
+}

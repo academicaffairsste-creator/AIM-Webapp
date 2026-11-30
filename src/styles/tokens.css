@@ -1,0 +1,99 @@
+/* Token thiết kế: màu, chữ, bo góc, easing; chế độ sáng; gutter tràn màn hình */
+
+/* =====================================================================
+   StockWise – phong cách "logistics đêm": nền xanh đêm, ảnh lớn,
+   tiêu đề cô đặc (Oswald), điểm nhấn hổ phách + xanh tuyến biển.
+   ===================================================================== */
+:root {
+  /* nền & bề mặt */
+  --bg: #0a1322;
+  --bg-2: #0d1829;
+  --panel: #101c31;
+  --panel-2: #15243f;
+  --field: #0b1526;
+  --line: rgba(170, 190, 225, 0.14);
+  --line-strong: rgba(170, 190, 225, 0.28);
+  /* chữ */
+  --text: #eef2f8;
+  --muted: #9aa7bf;
+  --soft: #c9d2e3;
+  /* điểm nhấn */
+  --amber: #f2a54a;
+  --amber-hi: #ffbb66;
+  --sea: #5aa9ff;
+  --ok: #46c08a;
+  --warn: #e8b13c;
+  --crit: #ff6b5b;
+  --ok-text: #6fd7a5; /* chữ báo thành công */
+  --warn-text: #f0c25a; /* chữ cảnh báo vừa */
+  /* biểu đồ chuẩn IBCS (khớp IBCS trong palette.ts): ac = Thực tế, g2..g4 thang xám, good/bad chỉ cho độ lệch */
+  --ibcs-ac: #e3e9f2;
+  --ibcs-g2: #9fadc2;
+  --ibcs-g3: #66758d;
+  --ibcs-g4: #3b475c;
+  --ibcs-on-ac: #0a1322;
+  --ibcs-good: #38a169;
+  --ibcs-bad: #e53e3e;
+  --accent-soft: rgba(242, 165, 74, 0.12);
+  /* khối sáng (quy trình) */
+  --paper: #f1f0ec;
+  --ink: #141b26;
+  --ink-muted: #545e6e;
+  --ink-line: rgba(20, 27, 38, 0.2);
+  /* hệ thống */
+  --focus: #8fc2ff;
+  --chart-grid: rgba(170, 190, 225, 0.12);
+  --display: 'Oswald', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --r: 8px;
+  --r-lg: 12px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --on-amber: #1a1205;
+  --brand-ink: #f3f0e8;
+  --step-bg: #ffffff;
+  --chip-bg: rgba(10, 19, 34, 0.5);
+}
+
+/* ---------- Chế độ sáng: "trời ban ngày trên cảng" ---------- */
+:root[data-theme='light'] {
+  --bg: #eef2f7;
+  --bg-2: #f7f9fc;
+  --panel: #ffffff;
+  --panel-2: #e7edf6;
+  --field: #ffffff;
+  --line: rgba(15, 30, 55, 0.12);
+  --line-strong: rgba(15, 30, 55, 0.24);
+  --text: #0f1b2d;
+  --muted: #536079;
+  --soft: #33415a;
+  --amber: #b4590a; /* đậm hơn để chữ/nút đạt tương phản trên nền sáng */
+  --amber-hi: #9a4b06;
+  --sea: #1f6fd1;
+  --ok: #17804e;
+  --warn: #8f6200;
+  --crit: #c4321f;
+  --ok-text: #1d7f52;
+  --warn-text: #93650a;
+  --ibcs-ac: #2d3648;
+  --ibcs-g2: #6b7a90;
+  --ibcs-g3: #a9b4c4;
+  --ibcs-g4: #d5dce6;
+  --ibcs-on-ac: #ffffff;
+  --accent-soft: rgba(180, 89, 10, 0.1);
+  /* khối quy trình GIỮ nền sáng như ảnh mẫu; chỉ toast đảo sang tối để nổi trên trang sáng */
+  --toast-bg: #0f1b2d;
+  --toast-ink: #eef2f8;
+  --focus: #1a56db;
+  --chart-grid: rgba(15, 30, 55, 0.1);
+  --on-amber: #ffffff;
+  --brand-ink: #0f1b2d;
+  --chip-bg: rgba(255, 255, 255, 0.7);
+}
+
+/* Bố cục tràn màn hình: nền trải hết bề ngang, nội dung canh trong cột tối đa 1280px */
+:root {
+  --gutter: max(36px, calc((100vw - 1280px) / 2));
+  --shade: 6, 11, 22; /* màu bóng phủ trên video/ảnh hero */
+}

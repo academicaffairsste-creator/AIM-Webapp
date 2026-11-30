@@ -1,0 +1,585 @@
+/* Khung ứng dụng cho các trang nghiệp vụ: thanh bên trái + thanh trên (layout dashboard) */
+
+.shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ---------- Thanh bên ---------- */
+.side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 14px;
+  background: var(--bg-2);
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+}
+.side-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 10px;
+  text-decoration: none;
+  color: var(--brand-ink);
+}
+.side-logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(150deg, var(--amber-hi), var(--amber));
+  color: var(--on-amber);
+}
+.side-brand-text {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.04em;
+}
+.side-nav,
+.side-foot {
+  display: grid;
+  gap: 4px;
+}
+.side-foot {
+  margin-top: auto;
+  gap: 12px;
+}
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--soft);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.side-link svg {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: color 150ms ease;
+}
+.side-link[aria-current='page'] {
+  background: var(--panel-2);
+  border-color: var(--line-strong);
+  color: var(--text);
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+.side-link[aria-current='page'] svg {
+  color: var(--amber);
+}
+.side-link .pill-count {
+  margin-left: auto;
+}
+.side-card {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(160deg, var(--accent-soft), transparent 70%), var(--panel);
+}
+.side-card-ico {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--amber);
+}
+.side-card p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.side-card .btn {
+  justify-content: center;
+}
+
+/* ---------- Thanh trên ---------- */
+.shell-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 68px;
+  padding: 0 28px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.top-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(420px, 100%);
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 150ms ease;
+}
+.top-search span {
+  flex: 1;
+}
+.top-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--soft);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+.bell-dot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--crit);
+  box-shadow: 0 0 0 2px var(--panel);
+}
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--muted);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(150deg, var(--sea), #2b5fb0);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.user-meta {
+  display: grid;
+  line-height: 1.2;
+}
+.user-meta b {
+  font-size: 13px;
+  color: var(--text);
+}
+.user-meta small {
+  font-size: 11.5px;
+}
+/* màu avatar theo vai trò */
+.avatar[data-role='purchasing'] {
+  background: linear-gradient(150deg, var(--amber-hi), var(--amber));
+  color: var(--on-amber);
+}
+.avatar[data-role='storekeeper'] {
+  background: linear-gradient(150deg, var(--ok), var(--sea));
+}
+.user-out {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  margin-left: 4px;
+}
+.shell-content {
+  padding: 26px 28px 48px;
+  max-width: 1440px;
+  width: 100%;
+}
+
+/* ---------- Đăng nhập: ảnh tràn màn hình, nửa phải kính mờ (theo ảnh mẫu) – luôn tối như hero ---------- */
+.login {
+  /* token ghi đè: trang đăng nhập luôn ở dạng "ảnh tối", không đổi theo sáng/tối */
+  --text: #f3f6fb;
+  --soft: #dbe3f0;
+  --muted: #b9c4d8;
+  --line: rgba(255, 255, 255, 0.22);
+  --line-strong: rgba(255, 255, 255, 0.55);
+  --brand-ink: #f3f0e8;
+  --amber: #f2a54a;
+  --focus: #8fc2ff;
+  --crit: #ff8a7d;
+  --scrim: rgba(6, 12, 24, 0.55);
+  --glass: rgba(10, 19, 34, 0.42);
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  overflow: hidden;
+  color: var(--text);
+  background: var(--bg);
+}
+.login-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* giữ tàu + bến cảng ở nửa trái, bãi container sang nửa phải (bị làm mờ) */
+  object-position: 38% 50%;
+}
+.login-bg.slot-empty {
+  display: grid;
+  place-content: center;
+  border: 0;
+}
+/* lớp tối: đậm ở mép trái-dưới để chữ dễ đọc, nhẹ ở giữa */
+.login-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--scrim) 0%, rgba(6, 12, 24, 0.15) 45%, transparent 60%),
+    linear-gradient(0deg, rgba(6, 12, 24, 0.5) 0%, transparent 45%);
+  pointer-events: none;
+}
+.login-brand {
+  position: absolute;
+  top: 26px;
+  left: var(--gutter);
+  z-index: 2;
+}
+.login-hello {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  padding: 0 clamp(24px, 4vw, 64px) 0 var(--gutter);
+  max-width: 620px;
+}
+.login-hello h2 {
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.login-hello p {
+  margin-top: 16px;
+  max-width: 42ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+
+/* nửa phải: cùng ảnh nhưng mờ – dùng backdrop-filter để liền mạch với nửa trái */
+.login-pane {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-items: center;
+  padding: 96px clamp(24px, 6vw, 96px) 48px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+.login-pane:focus {
+  outline: none;
+}
+.login-form {
+  width: min(440px, 100%);
+  display: grid;
+  gap: 26px;
+}
+.login-title {
+  font-size: clamp(32px, 3vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+/* ô nhập dạng gạch chân, nhãn nằm trong ô và nổi lên khi gõ/focus */
+.lg-field {
+  position: relative;
+}
+.lg-field input {
+  width: 100%;
+  padding: 22px 32px 10px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 150ms ease;
+}
+.lg-field input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--amber);
+  box-shadow: 0 1px 0 0 var(--amber);
+}
+.lg-field input[aria-invalid='true'] {
+  border-bottom-color: var(--crit);
+}
+.lg-field label {
+  position: absolute;
+  left: 0;
+  top: 20px;
+  font-size: 15px;
+  color: var(--muted);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 160ms var(--ease-out), color 160ms ease;
+}
+.lg-field input:focus + label,
+.lg-field input:not(:placeholder-shown) + label {
+  transform: translateY(-18px) scale(0.8);
+  color: var(--soft);
+}
+.lg-field svg {
+  position: absolute;
+  right: 4px;
+  top: 22px;
+  color: var(--soft);
+}
+/* tự điền của trình duyệt: giữ nền trong suốt */
+.lg-field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  transition: background-color 9999s ease-out 0s;
+}
+
+.lg-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.lg-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--amber);
+}
+.lg-check b {
+  color: var(--text);
+  font-weight: 600;
+}
+.login-err {
+  margin-top: -10px;
+  color: var(--crit);
+  font-size: 13px;
+}
+.lg-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.lg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 18px 0 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 120ms var(--ease-out);
+}
+.lg-btn:active {
+  transform: scale(0.97);
+}
+.lg-btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.lg-link {
+  font-size: 13px;
+  color: var(--soft);
+  text-underline-offset: 3px;
+}
+.login-demo {
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.login-demo summary {
+  cursor: pointer;
+  min-height: 24px;
+}
+.login-demo ul {
+  margin: 10px 0 6px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.login-demo li {
+  display: flex;
+  justify-content: space-between;
+}
+.login-demo span {
+  color: var(--text);
+}
+.login-demo code {
+  color: var(--amber);
+}
+@media (hover: hover) and (pointer: fine) {
+  .lg-btn:hover {
+    border-color: var(--amber);
+    background: rgba(242, 165, 74, 0.12);
+  }
+  .lg-link:hover {
+    color: var(--amber);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-field label {
+    transition: color 160ms ease;
+  }
+}
+/* màn hẹp: bỏ lời chào, form kính mờ phủ toàn màn hình */
+@media (max-width: 860px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+  .login-hello {
+    display: none;
+  }
+  .login-pane {
+    padding: 96px 16px 40px;
+    justify-items: center;
+  }
+}
+
+/* ---------- Không có quyền ---------- */
+.no-access {
+  max-width: 520px;
+  margin: 40px auto;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 28px;
+  color: var(--amber);
+}
+.no-access .h-page {
+  color: var(--text);
+}
+.no-access p {
+  color: var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .side-link:hover {
+    background: var(--panel);
+    color: var(--text);
+  }
+  .top-search:hover,
+  .icon-btn:hover {
+    border-color: var(--amber);
+    color: var(--text);
+  }
+}
+
+/* ---------- Thu gọn ---------- */
+@media (max-width: 1100px) {
+  .shell {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+  .side {
+    padding: 18px 10px;
+    align-items: center;
+  }
+  .side-brand-text,
+  .side-label,
+  .side-card,
+  .side-link .pill-count {
+    display: none;
+  }
+  .side-link {
+    justify-content: center;
+    padding: 0;
+    width: 46px;
+  }
+  .user-meta {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+  .side {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+  }
+  .side-nav,
+  .side-foot {
+    display: flex;
+    margin: 0;
+  }
+  .topbar {
+    position: static;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .top-search kbd,
+  .top-search span {
+    display: none;
+  }
+  .top-search {
+    width: 40px;
+    justify-content: center;
+  }
+  .shell-content {
+    padding: 18px 14px 40px;
+  }
+}

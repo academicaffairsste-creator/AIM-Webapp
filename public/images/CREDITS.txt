@@ -1,0 +1,30 @@
+Nguồn ảnh – do chủ dự án cung cấp trong thư mục design/ (chủ dự án chịu trách nhiệm về quyền sử dụng).
+Đã cắt về 960 x 672 px và nén JPG.
+
+card-air-light.jpg   <- design/anh-goc/Air/927d949112e93958c173c4679ba009c8.jpg
+card-air-dark.jpg    <- design/anh-goc/Air/810e65dd75ccc61d797a6a2240c70b00.jpg
+card-road-light.jpg  <- design/anh-goc/Road/6a739063cb6eab1fb041767aa718008f.jpg
+card-road-dark.jpg   <- design/anh-goc/Road/d8cd4e355dafff4b42535ff879889ee6.jpg
+card-sea-light.jpg   <- design/anh-goc/Sea/c01e84e097a770397109afb1a006c076.jpg
+card-sea-dark.jpg    <- design/anh-goc/Sea/31d8083a7295ceba6ade26ef1c9e4422.jpg  (CHỈ cắt vùng giữa: tàu đêm, không lấy chữ "Noble Line" phía trên và hàng biểu tượng phía dưới)
+
+Ảnh banner trang Phân tích (1200 x 400, tỉ lệ 3:1) – cắt riêng đã review chủ thể, tạo bằng tools/make_banners.py:
+banner-air-light.jpg   <- design/anh-goc/Air/281c71667e34a8055f2d4bf589f16c84.jpg  (máy bay nghiêng giữa mây – thấy trọn máy bay)
+banner-air-dark.jpg    <- design/anh-goc/Air/810e65dd75ccc61d797a6a2240c70b00.jpg  (máy bay hạ cánh ban đêm)
+banner-road-light.jpg  <- design/anh-goc/Road/7379ed2cab8e357793330c6311284d75.jpg (ảnh ngang, xe Volvo – KHÔNG lật ảnh để logo/biển số không bị ngược)
+banner-road-dark.jpg   <- design/anh-goc/Road/4eac17984ea693b02613781ad5986b1b.jpg (ảnh ngang, xe đêm – nửa trái trống, hợp gradient)
+Không dùng: design/anh-goc/Road/08720a087bd6b90dfaf2b4587461a13a.jpg – có WATERMARK Adobe Stock (bản xem trước chưa mua bản quyền).
+banner-sea-light.jpg   <- design/anh-goc/Sea/ae3c0d61c360ed92800599f31cb004eb.jpg  (tàu container nắng chiều – ảnh ngang)
+banner-sea-dark.jpg    <- design/anh-goc/Sea/31d8083a7295ceba6ade26ef1c9e4422.jpg  (chỉ vùng giữa, không lấy chữ poster)
+Không dùng ảnh thẻ Air sáng / Sea sáng cho banner: chủ thể nằm dọc, khung 3:1 sẽ cắt mất máy bay/tàu.
+
+Không dùng (là poster quảng cáo có chữ/logo công ty khác):
+  Air 094d90ce…, 149c5c92…   Sea 0427dad9…, 6d0bfb22…, b8a9529d…, d3d63767…
+  Sea ae3c0d61… (hoàng hôn) – từng dùng cho Sea tối nhưng quá sáng so với Air/Road tối, đã thay.
+
+Bản đồ tuyến trang chủ (cắt 16:9, không phóng to):
+map-1.jpg  <- design/anh-goc/Map/route-world-pins.png     (bản đồ thế giới có ghim + tuyến cam)
+map-2.jpg  <- design/anh-goc/Map/route-earth-network.png  (trái đất ban đêm + mạng lưới)
+map-3.jpg  <- design/anh-goc/Map/route-globe-closeup.png  (địa cầu cận cảnh – cắt dải giữa)
+
+Video nền hero: public/videos/hero.mp4 (+ hero-poster.jpg) – chủ dự án cung cấp (tạo bằng Gemini).

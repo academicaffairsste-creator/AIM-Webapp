@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+
+# Không đưa lên kho công khai
+account.txt
+.claude/settings.json
+.claude/settings.local.json
+data/backup/
+design/anh-goc/
+docs/bai-giang/tai-nguyen-hoc-vien/
+~$*
+*.log

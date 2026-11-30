@@ -1,0 +1,12 @@
+﻿lane_key,lane_code,mode_key,direction,origin,destination,distance_km,standard_transit_days,international,weekly_departures
+1,R1,2,IN,Bình Dương,Kho HCM,35,1,false,6
+2,R2,2,IN,Long An,Kho HCM,50,1,false,3
+3,R3,2,OUT,Kho HCM,Hà Nội,1720,3,false,3
+4,R4,2,OUT,Kho HCM,Đà Nẵng,960,2,false,3
+5,R5,2,OUT,Kho HCM,Cần Thơ,170,1,false,6
+6,S1,3,IN,Thượng Hải,Cát Lái,3150,9,true,1
+7,S2,3,IN,Singapore,Cát Lái,1150,4,true,1
+8,S3,3,OUT,Cát Lái,Hải Phòng,1650,5,false,1
+9,A1,1,IN,Bangkok,Tân Sơn Nhất,740,1,true,2
+10,A2,1,IN,Seoul,Tân Sơn Nhất,3600,1,true,1
+11,A3,1,OUT,Tân Sơn Nhất,Nội Bài,1160,1,false,2

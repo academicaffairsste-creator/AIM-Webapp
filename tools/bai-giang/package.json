@@ -1,0 +1,5 @@
+{
+  "type": "commonjs",
+  "private": true,
+  "description": "Bộ dựng tệp prompt (docx). Thư mục gốc dự án dùng ES module nên thư mục này khai báo riêng CommonJS."
+}

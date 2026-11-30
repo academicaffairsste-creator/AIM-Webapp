@@ -1,0 +1,130 @@
+/* Nút sáng/tối hàng hải – viên nhộng kính mờ: công tắc bánh lái + nút la bàn "Tự động" */
+
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 38px;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)), var(--chip-bg);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 18px -10px rgba(0, 0, 0, 0.6);
+}
+.mode-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 3px;
+  background: var(--line-strong);
+}
+
+/* Công tắc */
+.helm {
+  position: relative;
+  width: 60px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+.helm-ico {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--muted);
+  opacity: 0.85;
+  transition: opacity 200ms ease;
+}
+.helm-ico.sun {
+  left: 9px;
+}
+.helm-ico.moon {
+  right: 9px;
+}
+/* biểu tượng của chế độ đang dùng nằm dưới núm → mờ hẳn đi */
+.helm:not(.is-dark) .helm-ico.sun,
+.helm.is-dark .helm-ico.moon {
+  opacity: 0;
+}
+.helm-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  /* ngày: núm sứ trắng, bánh lái đồng */
+  background: linear-gradient(160deg, #ffffff, #e9eef6);
+  color: #b4590a;
+  box-shadow: 0 2px 6px rgba(4, 10, 20, 0.35), inset 0 -1px 0 rgba(15, 30, 55, 0.08);
+  transition:
+    transform 420ms var(--ease-in-out),
+    background-color 300ms ease,
+    color 300ms ease,
+    box-shadow 300ms ease;
+}
+.helm-knob svg {
+  transition: transform 420ms var(--ease-in-out);
+}
+.helm.is-dark .helm-knob {
+  transform: translateX(30px);
+  /* đêm: núm xanh biển sâu, bánh lái ánh vàng, quầng sáng nhẹ */
+  background: linear-gradient(160deg, #23407a, #142a55);
+  color: #ffd28a;
+  box-shadow: 0 0 0 3px rgba(242, 165, 74, 0.16), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+.helm.is-dark .helm-knob svg {
+  transform: rotate(180deg); /* bánh lái quay nửa vòng khi trượt */
+}
+.helm:active .helm-knob {
+  scale: 0.92;
+}
+
+/* Nút la bàn "Tự động" */
+.mode-auto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+.mode-auto svg {
+  transition: transform 400ms var(--ease-out);
+}
+.mode-auto[aria-pressed='true'] {
+  color: var(--amber);
+  background: rgba(242, 165, 74, 0.12);
+}
+.mode-auto[aria-pressed='true'] svg {
+  transform: rotate(45deg);
+}
+.mode-auto[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 6px var(--amber);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mode-auto:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+  }
+}

@@ -1,0 +1,423 @@
+/* Trang chủ: hero (video), 3 thẻ, mục bản đồ, khối quy trình, chuỗi vào trang */
+
+/* ---------- Trang chủ ---------- */
+.hero {
+  position: relative;
+  min-height: max(720px, 100svh); /* cao bằng một màn hình */
+  padding: 150px var(--gutter) 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 60px;
+  overflow: hidden;
+  /* nền tĩnh khi chưa có video */
+  background: linear-gradient(180deg, #0b1730 0%, #0a1322 100%);
+}
+/* hiện ngay: ảnh poster (hero-poster.jpg) lấp chỗ trong lúc video tải */
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-toggle {
+  position: absolute;
+  z-index: 3;
+  right: var(--gutter);
+  top: 84px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--chip-bg);
+  color: var(--text);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.scene-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 5px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--chip-bg);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.scene-chip svg {
+  color: var(--amber);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+}
+.hero-bg.slot-empty {
+  inset: 76px calc(var(--gutter) - 16px) 20px;
+  place-content: start end;
+  justify-items: end;
+  text-align: right;
+  padding: 22px 26px;
+}
+/* ghi chú khung video luôn đọc được */
+.hero-bg.slot-empty > * {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(6, 12, 24, 0.55);
+  color: #dbe3f0;
+}
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(var(--shade), 0.9) 0%, rgba(var(--shade), 0.58) 38%, rgba(var(--shade), 0.06) 72%),
+    linear-gradient(0deg, rgba(var(--shade), 0.85) 0%, rgba(var(--shade), 0) 38%);
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+}
+.hero-title {
+  font-weight: 600;
+  font-size: clamp(38px, 5.2vw, 66px);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+.hero-sub {
+  margin-top: 22px;
+  font-size: 15.5px;
+  color: var(--soft);
+}
+.hero-rule {
+  display: block;
+  width: 34px;
+  height: 1px;
+  margin-top: 26px;
+  background: var(--soft);
+}
+
+.svc {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.svc-card {
+  position: relative;
+  display: block;
+  height: 240px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  overflow: hidden;
+  text-decoration: none;
+  background: var(--panel);
+  transition: border-color 200ms ease;
+}
+.svc-img {
+  position: absolute;
+  inset: 0;
+}
+.svc-img.slot-img {
+  width: 100%;
+  height: 100%;
+}
+.svc-img.slot-empty {
+  inset: 10px;
+  place-content: start center;
+  padding-top: 26px;
+  border-radius: 6px;
+}
+/* Ảnh thẻ theo chế độ: mờ chéo sáng ↔ tối khi bấm nút (đổi màu → ease, 400ms) */
+.svc-img.ti-light,
+.svc-img.ti-dark {
+  transition: opacity 400ms ease;
+}
+.svc-img.ti-dark,
+:root[data-theme='dark'] .svc-img.ti-light {
+  opacity: 0;
+}
+:root[data-theme='dark'] .svc-img.ti-dark {
+  opacity: 1;
+}
+.svc-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(7, 13, 24, 0.94) 0%, rgba(7, 13, 24, 0.55) 45%, rgba(7, 13, 24, 0) 75%);
+  pointer-events: none;
+}
+.svc-body {
+  position: absolute;
+  left: 22px;
+  right: 64px;
+  bottom: 20px;
+  display: grid;
+  gap: 8px;
+}
+.svc-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.svc-title svg {
+  transition: transform 180ms var(--ease-out);
+}
+.svc-text {
+  font-size: 13px;
+  color: var(--soft);
+  line-height: 1.5;
+}
+.svc-ico {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  color: var(--soft);
+}
+
+.flows {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  gap: 32px;
+  align-items: center;
+  padding: 64px var(--gutter);
+  border-top: 1px solid var(--line);
+  min-height: 400px;
+  background: radial-gradient(900px 420px at 75% 50%, rgba(90, 169, 255, 0.07), transparent 70%), #0d1829;
+  --sea: #5aa9ff;
+}
+.sec-title {
+  margin-top: 12px;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.sec-sub {
+  margin-top: 14px;
+  color: var(--muted);
+  max-width: 440px;
+}
+.legend {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ln {
+  width: 40px;
+  border-top: 2px solid;
+}
+.ln.solid {
+  border-color: var(--sea);
+}
+.ln.dashed {
+  border-top-style: dashed;
+  border-color: var(--amber);
+}
+.ln.dotted {
+  border-top-style: dotted;
+  border-color: var(--soft);
+}
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  color: var(--amber);
+  font-weight: 500;
+  text-decoration: none;
+}
+.link-arrow svg {
+  transition: transform 180ms var(--ease-out);
+}
+/* Bản đồ tuyến: trình chiếu 3 ảnh 16:9, mờ chéo; mép khung hoà vào nền tối của mục */
+.route-gallery {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b1730;
+}
+.route-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+.route-slide.is-on {
+  opacity: 1;
+}
+.route-gallery::after {
+  /* viền tối mềm để ảnh không bị cắt cạnh gắt trên nền mục */
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 40px 8px rgba(6, 12, 24, 0.55);
+}
+.route-ctrl {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(6, 12, 24, 0.55);
+  backdrop-filter: blur(6px);
+}
+.route-dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.route-dot::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  transition: width 200ms var(--ease-out), background-color 200ms ease;
+}
+.route-dot.is-on::before {
+  width: 18px;
+  background: var(--amber);
+}
+.route-pause {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f3f6fb;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-slide,
+  .route-dot::before {
+    transition-duration: 150ms;
+  }
+}
+
+.process {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 56px var(--gutter) 64px;
+}
+.process .kicker {
+  color: var(--ink-muted);
+}
+.process .sec-title {
+  color: var(--ink);
+}
+.steps {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.step {
+  position: relative;
+}
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 26px;
+  left: 74px;
+  right: 8px;
+  height: 1px;
+  background: var(--ink-line);
+}
+.step-ico {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-line);
+  background: var(--step-bg);
+  color: var(--ink);
+}
+.step h3 {
+  margin: 18px 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.step p {
+  font-size: 13px;
+  color: var(--ink-muted);
+  max-width: 220px;
+}
+
+/* Một chuỗi vào trang duy nhất (hero), so le 60ms */
+.hero-title,
+.hero-sub,
+.hero-rule,
+.svc > li {
+  animation: rise-in 520ms var(--ease-out) both;
+}
+.hero-sub {
+  animation-delay: 60ms;
+}
+.hero-rule {
+  animation-delay: 120ms;
+}
+.svc > li:nth-child(1) {
+  animation-delay: 180ms;
+}
+.svc > li:nth-child(2) {
+  animation-delay: 240ms;
+}
+.svc > li:nth-child(3) {
+  animation-delay: 300ms;
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes fade-only {
+  from {
+    opacity: 0;
+  }
+}

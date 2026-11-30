@@ -1,0 +1,87 @@
+﻿product_key,sku,barcode,product_name,brand,category_key,supplier_key,unit,standard_cost,list_price,shelf_life_days,lead_time_days,lead_time_std_days,order_multiple,storage
+1,DU-001,8934728659009,Aqua Viva Nước khoáng 500ml (24 chai),Aqua Viva,1,2,thùng,96000,100800,540,5,1.5,20,ambient
+2,DU-002,8935231987573,Aqua Viva Nước khoáng 1.5L (12 chai),Aqua Viva,1,2,thùng,88000,92400,540,5,1.5,20,ambient
+3,DU-003,8935064211388,Cola Max Nước ngọt cola lon 330ml (24 lon),Cola Max,1,1,thùng,185000,194300,360,5,1.5,20,ambient
+4,DU-004,8934225330432,Cola Max Cola Zero lon 330ml (24 lon),Cola Max,1,1,thùng,192000,201600,360,5,1.5,20,ambient
+5,DU-005,8934057554242,Green Leaf Trà xanh 455ml (24 chai),Green Leaf,1,1,thùng,168000,176400,270,5,1.5,20,ambient
+6,DU-006,8934560882818,Green Leaf Trà chanh 455ml (24 chai),Green Leaf,1,1,thùng,168000,176400,270,5,1.5,20,ambient
+7,DU-007,8934393106624,Bolt Nước tăng lực 250ml (24 lon),Bolt,1,3,thùng,240000,252000,360,5,1.5,10,ambient
+8,DU-008,8936238644711,FruitJoy Nước ép cam 1L (12 hộp),FruitJoy,1,3,thùng,210000,220500,180,5,1.5,10,ambient
+9,DU-009,8936070868528,FruitJoy Nước ép táo 1L (12 hộp),FruitJoy,1,3,thùng,210000,220500,180,5,1.5,10,ambient
+10,DU-010,8933888307102,Cafe Việt Cà phê hòa tan 3in1 (20 gói × 10 hộp),Cafe Việt,1,4,thùng,128000,134400,450,5,1.5,10,ambient
+11,DU-011,8934056083293,Cafe Việt Cà phê sữa đá lon 235ml (24 lon),Cafe Việt,1,4,thùng,220000,231000,360,5,1.5,10,ambient
+12,DU-012,8933552754720,Sông Lam Bia lon 330ml (24 lon),Sông Lam,1,5,thùng,310000,325500,270,5,1.5,20,ambient
+13,DU-013,8933720530910,Sông Lam Bia Premium chai 450ml (20 chai),Sông Lam,1,5,thùng,360000,378000,270,5,1.5,10,ambient
+14,DU-014,8934559411869,Cool Mint Siro bạc hà 700ml (12 chai),Cool Mint,1,3,thùng,420000,441000,360,5,1.5,6,ambient
+15,SU-001,8931259431319,Đồng Xanh Sữa tươi tiệt trùng 180ml (48 hộp),Đồng Xanh,2,6,thùng,340000,357000,180,4,1,12,ambient
+16,SU-002,8931427207500,Đồng Xanh Sữa tươi ít đường 180ml (48 hộp),Đồng Xanh,2,6,thùng,340000,357000,180,4,1,12,ambient
+17,SU-003,8931594983696,Đồng Xanh Sữa thanh trùng 950ml (12 chai),Đồng Xanh,2,6,thùng,360000,378000,12,2,1,6,chilled
+18,SU-004,8931762759887,Đồng Xanh Sữa chua uống 100ml (48 chai),Đồng Xanh,2,6,thùng,262000,275100,60,3,1,12,chilled
+19,SU-005,8931930536074,Đồng Xanh Sữa chua ăn 100g (48 hộp),Đồng Xanh,2,6,thùng,290000,304500,45,3,1,12,chilled
+20,SU-006,8932098312265,Nutri Việt Sữa bột trẻ em 900g,Nutri Việt,2,7,hộp,395000,414800,540,10,1,6,ambient
+21,SU-007,8932266088459,Nutri Việt Sữa bột người lớn 800g,Nutri Việt,2,7,hộp,365000,383300,540,10,1,6,ambient
+22,SU-008,8939749445600,Đồng Xanh Sữa đặc có đường 380g (48 lon),Đồng Xanh,2,6,thùng,780000,819000,540,4,1,6,ambient
+23,SU-009,8939917221791,Alpen Phô mai lát 150g (24 gói),Alpen,2,8,thùng,520000,546000,120,4,1,6,chilled
+24,SU-010,8932099783217,Alpen Bơ lạt 200g (24 hộp),Alpen,2,8,thùng,610000,640500,150,4,1,6,chilled
+25,MI-001,8933369774898,Á Châu Mì tôm chua cay (30 gói),Á Châu,3,9,thùng,108000,113400,240,4,1,30,ambient
+26,MI-002,8932866446321,Á Châu Mì gà (30 gói),Á Châu,3,9,thùng,108000,113400,240,4,1,30,ambient
+27,MI-003,8933034222518,Á Châu Mì ly 65g (24 ly),Á Châu,3,9,thùng,156000,163800,240,4,1,20,ambient
+28,MI-004,8933873103467,Á Châu Phở ăn liền 65g (24 gói),Á Châu,3,9,thùng,168000,176400,240,4,1,20,ambient
+29,MI-005,8934040879659,Á Châu Cháo ăn liền 50g (30 gói),Á Châu,3,9,thùng,150000,157500,300,4,1,12,ambient
+30,MI-006,8933537551085,Hạt Ngọc Gạo thơm ST25 5kg,Hạt Ngọc,3,10,bao,142000,149100,365,6,1,20,ambient
+31,MI-007,8933705327276,Hạt Ngọc Gạo Jasmine 10kg,Hạt Ngọc,3,10,bao,230000,241500,365,6,1,10,ambient
+32,MI-008,8931859789186,Bếp Việt Bún khô 500g (20 gói),Bếp Việt,3,11,thùng,210000,220500,360,4,1,10,ambient
+33,MI-009,8932027565373,Bếp Việt Miến dong 200g (40 gói),Bếp Việt,3,11,thùng,280000,294000,360,4,1,10,ambient
+34,GV-001,8930854111466,Tường Phát Dầu đậu nành 1L (12 chai),Tường Phát,4,12,thùng,430000,451500,540,6,1.5,12,ambient
+35,GV-002,8930686335276,Tường Phát Dầu đậu nành 5L (4 can),Tường Phát,4,12,thùng,720000,756000,540,6,1.5,10,ambient
+36,GV-003,8930518559085,Tường Phát Dầu hướng dương 1L (12 chai),Tường Phát,4,12,thùng,520000,546000,540,6,1.5,10,ambient
+37,GV-004,8930350782894,Phú Hải Nước mắm 750ml (12 chai),Phú Hải,4,13,thùng,360000,378000,720,6,1.5,10,ambient
+38,GV-005,8930183006709,Phú Hải Nước mắm cá cơm 500ml (12 chai),Phú Hải,4,13,thùng,420000,441000,720,6,1.5,10,ambient
+39,GV-006,8930015230517,Phú Hải Nước tương 500ml (12 chai),Phú Hải,4,13,thùng,192000,201600,720,6,1.5,10,ambient
+40,GV-007,8939847454320,Gia Vị Việt Bột ngọt 1kg (10 gói),Gia Vị Việt,4,14,thùng,330000,346500,720,7,1.5,10,ambient
+41,GV-008,8939679678130,Gia Vị Việt Hạt nêm 900g (12 gói),Gia Vị Việt,4,14,thùng,640000,672000,540,6,1.5,10,ambient
+42,GV-009,8939511901945,Phú Hải Tương ớt 250g (24 chai),Phú Hải,4,13,thùng,204000,214200,540,6,1.5,10,ambient
+43,GV-010,8930013759560,Gia Vị Việt Muối i-ốt 500g (50 gói),Gia Vị Việt,4,14,thùng,175000,183800,1080,6,1.5,10,ambient
+44,GV-011,8930181535751,Gia Vị Việt Đường tinh luyện 1kg (20 gói),Gia Vị Việt,4,14,thùng,420000,441000,720,6,1.5,10,ambient
+45,BK-001,8931944686284,Kinh Đô Bánh quy bơ 150g (36 gói),Kinh Đô,5,15,thùng,305000,320300,300,6,2,10,ambient
+46,BK-002,8932448014856,Orion Snack khoai tây 54g (30 gói),Orion,5,16,thùng,255000,267800,180,5,2,10,ambient
+47,BK-003,8932280238663,Orion Bánh Choco-pie 12P (16 hộp),Orion,5,16,thùng,600000,630000,270,6,2,10,ambient
+48,BK-004,8931441357717,Sweet Land Kẹo dẻo trái cây 100g (48 gói),Sweet Land,5,17,thùng,288000,302400,360,6,2,8,ambient
+49,BK-005,8931273581526,Sweet Land Socola thanh 40g (24 thanh),Sweet Land,5,17,thùng,336000,352800,270,8,2,6,ambient
+50,BK-006,8931776910090,Kinh Đô Bánh trung thu mini (20 hộp),Kinh Đô,5,15,thùng,640000,672000,90,8,2,4,ambient
+51,BK-007,8931609133900,Orion Bánh gạo 150g (24 gói),Orion,5,16,thùng,330000,346500,270,6,2,10,ambient
+52,BK-008,8930770252953,Kinh Đô Bánh mì tươi 70g (40 cái),Kinh Đô,5,15,thùng,180000,189000,10,2,2,10,ambient
+53,CS-001,8931714415694,Unity Care Dầu gội 650ml (12 chai),Unity Care,6,18,thùng,710000,745500,1080,8,2,6,ambient
+54,CS-002,8931211087127,Unity Care Dầu xả 620ml (12 chai),Unity Care,6,18,thùng,690000,724500,1080,8,2,6,ambient
+55,CS-003,8931378863312,Unity Care Sữa tắm 800ml (12 chai),Unity Care,6,18,thùng,640000,672000,1080,8,2,6,ambient
+56,CS-004,8932217744267,Unity Care Kem đánh răng 180g (24 tuýp),Unity Care,6,18,thùng,420000,441000,900,7,2,10,ambient
+57,CS-005,8932385520458,Unity Care Bàn chải đánh răng (60 cái),Unity Care,6,18,thùng,360000,378000,1800,7,2,10,ambient
+58,CS-006,8931882191888,Unity Care Nước súc miệng 500ml (12 chai),Unity Care,6,18,thùng,520000,546000,1080,7,2,6,ambient
+59,CS-007,8932049968077,Phương Nam Khăn giấy ướt 80 tờ (36 gói),Phương Nam,6,19,thùng,380000,399000,720,6,2,10,ambient
+60,CS-008,8930204429982,Phương Nam Băng vệ sinh ban ngày (48 gói),Phương Nam,6,19,thùng,520000,546000,1080,7,2,8,ambient
+61,CS-009,8930372206170,Unity Care Lăn khử mùi 50ml (24 chai),Unity Care,6,18,thùng,610000,640500,1080,7,2,6,ambient
+62,HP-001,8930390643315,Home Clean Nước giặt 3.2kg (4 can),Home Clean,7,20,thùng,690000,724500,900,9,2,6,ambient
+63,HP-002,8930558419509,Home Clean Bột giặt 3kg (6 bao),Home Clean,7,20,thùng,540000,567000,900,7,2,6,ambient
+64,HP-003,8930726195693,Home Clean Nước xả vải 3.6L (4 túi),Home Clean,7,20,thùng,560000,588000,900,7,2,6,ambient
+65,HP-004,8930893971885,Home Clean Nước rửa chén 750ml (12 chai),Home Clean,7,20,thùng,270000,283500,900,7,2,10,ambient
+66,HP-005,8931061748070,Home Clean Nước lau sàn 1L (12 chai),Home Clean,7,20,thùng,252000,264600,900,7,2,10,ambient
+67,HP-006,8931229524263,Phương Nam Giấy vệ sinh 10 cuộn (12 lốc),Phương Nam,7,19,thùng,360000,378000,1500,5,2,10,ambient
+68,HP-007,8931397300454,Phương Nam Khăn giấy hộp (30 hộp),Phương Nam,7,19,thùng,330000,346500,1500,7,2,10,ambient
+69,HP-008,8931830330567,Home Clean Xịt côn trùng 600ml (12 chai),Home Clean,7,20,thùng,480000,504000,900,9,2,6,ambient
+70,HP-009,8931998106752,Home Clean Túi rác cuộn (50 cuộn),Home Clean,7,20,thùng,300000,315000,1800,7,2,10,ambient
+71,DL-001,8932765758433,Biển Xanh Cá viên 500g (20 gói),Biển Xanh,8,21,thùng,600000,630000,180,3,1,10,frozen
+72,DL-002,8932933534623,Biển Xanh Tôm viên 500g (20 gói),Biển Xanh,8,21,thùng,760000,798000,180,3,1,10,frozen
+73,DL-003,8933101310810,Ba Miền Há cảo 500g (20 gói),Ba Miền,8,22,thùng,640000,672000,180,3,1,10,frozen
+74,DL-004,8933269087005,Ba Miền Chả giò 500g (20 gói),Ba Miền,8,22,thùng,600000,630000,180,3,1,10,frozen
+75,DL-005,8933436863197,Ba Miền Xúc xích tiệt trùng 500g (20 gói),Ba Miền,8,22,thùng,520000,546000,120,3,1,10,chilled
+76,DL-006,8933604639388,Polar Kem hộp 450ml (12 hộp),Polar,8,23,thùng,420000,441000,270,3,1,10,frozen
+77,DH-001,8937302026075,Hạ Long Cá mòi sốt cà 155g (50 lon),Hạ Long,9,24,thùng,950000,997500,720,8,2,6,ambient
+78,DH-002,8937469802260,Hạ Long Pate gan 150g (48 lon),Hạ Long,9,24,thùng,880000,924000,720,8,2,6,ambient
+79,DH-003,8937637578454,Ba Miền Thịt hộp 200g (48 lon),Ba Miền,9,22,thùng,1100000,1155000,720,8,2,6,ambient
+80,DH-004,8936463145120,Golden Ngô ngọt hộp 340g (24 lon),Golden,9,25,thùng,480000,504000,720,8,2,10,ambient
+81,DH-005,8936630921311,Golden Sữa dừa 400ml (24 lon),Golden,9,25,thùng,520000,546000,720,8,2,10,ambient
+82,TE-001,8938720385720,BabySoft Tã quần size L (6 bịch),BabySoft,10,26,thùng,1150000,1207500,720,9,3,6,ambient
+83,TE-002,8939223714291,BabySoft Tã dán size M (6 bịch),BabySoft,10,26,thùng,1080000,1134000,720,9,3,6,ambient
+84,TE-003,8939055938100,BabySoft Khăn ướt em bé 100 tờ (24 gói),BabySoft,10,26,thùng,560000,588000,720,9,3,10,ambient
+85,TE-004,8938217057154,Nutri Việt Bột ăn dặm 200g (24 hộp),Nutri Việt,10,7,thùng,980000,1029000,540,9,3,6,ambient
+86,TE-005,8938049280966,BabySoft Sữa tắm em bé 500ml (12 chai),BabySoft,10,26,thùng,720000,756000,720,9,3,6,ambient

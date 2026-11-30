@@ -1,0 +1,187 @@
+/* Khung trang: frame tràn màn hình, nav, vùng "chế độ ảnh", chân trang */
+
+/* ---------- Khung trang ---------- */
+.app {
+  min-height: 100vh;
+}
+.kicker {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Khung chứa nav + nội dung: tràn hết màn hình */
+.frame {
+  position: relative;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.nav {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 64px;
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+.frame.is-home .nav {
+  position: absolute;
+  inset: 0 0 auto;
+  border-bottom-color: transparent;
+  background: linear-gradient(180deg, rgba(var(--shade), 0.75), rgba(var(--shade), 0));
+}
+/* Bố cục trang chủ giữ ĐÚNG ảnh mẫu ở cả sáng lẫn tối: nav + hero + mục bản đồ luôn tối (chữ sáng),
+   khối quy trình luôn sáng. Chế độ sáng chỉ đổi dải chữ thương hiệu, nền trang và các trang bên trong. */
+.frame.is-home .nav,
+.hero,
+.flows {
+  --text: #f3f6fb;
+  --soft: #dbe3f0;
+  --muted: #b9c4d8;
+  --line: rgba(255, 255, 255, 0.16);
+  --line-strong: rgba(255, 255, 255, 0.3);
+  --panel: #101c31;
+  --brand-ink: #f3f0e8;
+  --amber: #f2a54a;
+  --chip-bg: rgba(6, 12, 24, 0.45);
+  --focus: #8fc2ff;
+  color: var(--text);
+}
+.brand {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--brand-ink);
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  gap: 28px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--soft);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 1px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+.nav-links a[aria-current='page'] {
+  color: var(--text);
+  border-bottom-color: var(--text);
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-search,
+.nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--chip-bg);
+  color: var(--soft);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+.nav-icon {
+  padding: 0;
+}
+.nav-icon[aria-current='page'] {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+kbd {
+  font: inherit;
+  font-size: 11px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+}
+.pill-count {
+  background: var(--crit);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 17px;
+  padding: 0 6px;
+  border-radius: 999px;
+}
+
+/* Chân trang */
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 26px var(--gutter) 40px;
+  border-top: 1px solid var(--line);
+}
+.foot-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.foot-line {
+  width: 36px;
+  height: 1px;
+  background: var(--soft);
+}
+
+/* Nút tài khoản trên nav trang chủ (Sign in / Sign out) */
+.nav-account {
+  font: inherit;
+  font-size: 13px;
+  padding: 0 12px 0 4px;
+}
+a.nav-account {
+  padding-left: 10px;
+}
+.nav-avatar {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  background: var(--sea);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+.nav-avatar[data-role='purchasing'] {
+  background: var(--amber);
+}
+.nav-avatar[data-role='storekeeper'] {
+  background: var(--ok);
+}
+@media (max-width: 760px) {
+  .nav-account-label {
+    display: none;
+  }
+}

@@ -1,0 +1,72 @@
+// Đầu vào / đầu ra của TỪNG prompt. Được chèn vào đầu mỗi prompt (cả bản dùng ngay lẫn bản Sample).
+// Mẫu: id: [[đầu vào...], [đầu ra...]]
+const B = 'CLAUDE.md và docs/mo-ta.md' // nền của mọi prompt từ B3
+const A = 'mã nguồn hiện có của dự án (src/)'
+
+module.exports = {
+  // ---------- B0
+  '0.0': [['Thư mục dự án đang trống', 'Tên và mô tả một câu về ứng dụng do bạn nêu trong prompt'], ['Thư mục: docs/, design/ (reference, wireframes, template), public/images, public/videos, data/raw, data/backup', 'Tệp md khung: docs/*.md, design/*.md, CLAUDE.md, README.md, docs/README.md', '.gitignore và commit Git “Cấu trúc ban đầu”']],
+  '0.1': [['Ý tưởng, vấn đề, mục tiêu và nhóm người dùng do bạn viết ngay trong prompt'], ['docs/yeu-cau.md: bảng vai trò, bảng quyền, danh sách tính năng Must / Should / Could / Won’t']],
+  '0.2': [['docs/yeu-cau.md', 'Ba việc quan trọng nhất do bạn nêu trong prompt'], ['docs/user-flow.md: danh sách bước và sơ đồ Mermaid cho từng luồng']],
+  '0.3': [['docs/yeu-cau.md', 'docs/user-flow.md', 'Công thức, ngưỡng, dữ liệu mẫu do bạn nêu trong prompt'], ['docs/mo-ta.md: bản mô tả 2–4 trang']],
+  '0.4': [['docs/mo-ta.md'], ['CLAUDE.md ở thư mục gốc dự án (tối đa 80 dòng)']],
+  // ---------- B1
+  '1.1': [['docs/mo-ta.md', 'docs/yeu-cau.md', 'docs/user-flow.md'], ['docs/sitemap.md: bảng trang, nội dung từng trang, sơ đồ điều hướng']],
+  '1.2': [['docs/sitemap.md'], ['design/wireframes/home.html', 'design/wireframes/login.html']],
+  '1.3': [['docs/sitemap.md'], ['design/wireframes/dashboard.html (xem được cả 3 vai trò)']],
+  '1.4': [['docs/sitemap.md'], ['design/wireframes/inventory.html (kèm ngăn kéo chi tiết SKU và pop-up thêm SKU)']],
+  '1.5': [['docs/sitemap.md'], ['design/wireframes/transactions.html (kèm pop-up phiếu xuất, phiếu nhập, màn hình đã ghi, khung xem lại phiếu)']],
+  '1.6': [['docs/sitemap.md'], ['design/wireframes/alerts.html', 'design/wireframes/settings.html']],
+  '1.2–1.6': [['docs/sitemap.md', 'Tên và nội dung của MỘT trang do bạn nêu trong prompt'], ['design/wireframes/<tên-trang>.html (wireframe xám, đủ 4 trạng thái)']],
+  '1.7': [['docs/yeu-cau.md', 'docs/user-flow.md', 'Các tệp trong design/wireframes/'], ['docs/ra-soat-wireframe.md: bảng vấn đề kèm cách sửa theo 10 nguyên tắc Nielsen']],
+  // ---------- B2
+  '2.1': [['Ảnh giao diện mẫu do bạn đính kèm'], ['design/style-guide.md']],
+  '2.2': [['design/style-guide.md'], ['design/tokens.css', 'design/tokens.md', 'Script đo tương phản (design/contrast.mjs)']],
+  '2.3': [['design/style-guide.md', 'design/tokens.css'], ['design/components.md', 'design/components.html (trang xem thử mọi trạng thái)']],
+  '2.4': [['design/style-guide.md', 'design/wireframes/'], ['design/image-guide.md: danh sách ảnh cần có, kích thước, nguồn và quy tắc bản quyền']],
+  '2.5': [['Tài liệu chuẩn biểu đồ bạn đính kèm (nếu có)', 'design/tokens.md'], ['design/chart-rules.md']],
+  '2.6': [['design/tokens.md', 'design/components.md'], ['design/a11y-motion.md: bảng kiểm truy cập và chuyển động']],
+  // ---------- B3
+  '3.1': [[B, 'design/tokens.css'], ['Dự án Vite + React + TypeScript chạy được', 'Tệp Mo-StockWise.bat', 'Commit Git đầu tiên']],
+  '3.2': [[B, A], ['Router băm, khung thanh bên + thanh trên', '6 trang rỗng tải lười']],
+  '3.3': [[B, 'design/components.md'], ['src/components: ui, feedback, StatCard, ImageSlot']],
+  '3.4': [[B, A], ['src/state/scene.tsx và nút gạt chế độ sáng/tối']],
+  '3.5': [[B, 'src/state/router.ts'], ['Hiệu ứng chuyển trang (View Transitions) và styles/transitions.css']],
+  '3.6': [[B], ['src/core/types.ts', 'src/core/format.ts', 'src/core/engine.ts (toàn bộ công thức)']],
+  '3.7': [[B, 'src/core/types.ts'], ['src/core/seed.ts: 86 SKU, 10 nhóm, 26 nhà cung cấp, 200 ngày lịch sử']],
+  '3.8': [[B, 'src/core/engine.ts', 'src/core/seed.ts'], ['src/state/store.tsx: dữ liệu trong localStorage, chỉ số tính sẵn cho các trang']],
+  '3.9': [[B, 'design/wireframes/inventory.html', 'src/state/store.tsx'], ['src/pages/Inventory.tsx']],
+  '3.10': [[B, 'design/wireframes/alerts.html và settings.html', 'src/state/store.tsx'], ['src/pages/Alerts.tsx', 'src/pages/SettingsPage.tsx']],
+  '3.11': [[B, 'src/core/seed.ts'], ['src/core/logistics.ts: tuyến, chuyến, chi phí, lịch chạy']],
+  '3.12': [[B, 'design/chart-rules.md'], ['src/components/Ibcs.tsx']],
+  '3.13': [[B, 'design/wireframes/dashboard.html', 'src/core/logistics.ts', 'src/components/Ibcs.tsx'], ['src/pages/Dashboard.tsx']],
+  '3.14': [[B, 'design/wireframes/home.html', 'design/image-guide.md', 'Ảnh và video của bạn trong public/'], ['src/pages/Home.tsx', 'src/components/HeroVideo.tsx']],
+  '3.15': [[B, 'Bảng quyền trong docs/yeu-cau.md', 'design/wireframes/login.html'], ['src/state/auth.tsx', 'src/pages/Login.tsx']],
+  '3.16': [[B, 'design/wireframes/transactions.html', 'src/state/auth.tsx'], ['src/components/SlipDialogs.tsx', 'src/core/slips.ts', 'src/pages/Transactions.tsx']],
+  '3.17': [[B, 'src/core/slips.ts', 'Mẫu phiếu trong design/template'], ['src/export/ (slipDoc, slipPdf, slipDocx)', 'src/core/numwords.ts', 'src/core/company.ts']],
+  '3.18': [[B, 'src/core/slips.ts', 'src/state/auth.tsx'], ['src/core/discount.ts', 'src/components/RoleSections.tsx']],
+  '3.19': [[B, 'src/core/types.ts', 'src/core/seed.ts'], ['src/core/tables.ts', 'data/raw: 11 bảng CSV', 'Script sao lưu và lịch 10:00 hằng ngày vào data/backup']],
+  '3.20': [[B, A], ['Ctrl K, trạng thái rỗng / lỗi / tải, thao tác bàn phím, giao diện hẹp', 'README.md']],
+  '3.21': [[B, A, 'design/wireframes/', 'design/tokens.css', 'design/a11y-motion.md'], ['Báo cáo sai khác giữa ứng dụng thật và thiết kế', 'Các chỗ đã sửa']],
+  '3.22': [['docs/user-flow.md', A], ['docs/kich-ban-thu-nghiem.md: kịch bản và phiếu quan sát cho 5 người thử']],
+  '3.23': [['Thông báo lỗi nguyên văn do bạn dán vào', A], ['Giải thích nguyên nhân gốc', 'Bản sửa nhỏ nhất']],
+  // ---------- B4
+  '4.1': [[B, 'src/core/types.ts, seed.ts, tables.ts', 'Bảng quyền trong docs/yeu-cau.md'], ['docs/erd.md: sơ đồ thực thể và quan hệ']],
+  '4.2': [['docs/erd.md', 'Điều kiện của nhóm do bạn nêu trong prompt'], ['docs/chon-luu-tru.md: bảng so sánh và đề xuất MỘT hướng']],
+  '4.3': [[B, 'docs/erd.md'], ['server/: schema SQLite', 'Script nạp dữ liệu mẫu và kiểm tra số dòng']],
+  '4.4': [[B, 'docs/erd.md', 'Bảng quyền trong docs/yeu-cau.md'], ['docs/api.md: endpoint, quyền, dữ liệu gửi lên, mã trạng thái']],
+  '4.5': [[B, 'docs/api.md', 'server/ (schema)'], ['server/: các endpoint chạy được, có kiểm tra dữ liệu và giao dịch']],
+  '4.6': [[B, 'docs/api.md', 'server/'], ['Đăng nhập thật (mật khẩu băm)', 'Kiểm tra quyền ở từng endpoint']],
+  '4.7': [[B, 'docs/api.md', A], ['Giao diện lấy dữ liệu từ API, bỏ đăng nhập demo']],
+  '4.8': [[B, 'server/', 'docs/api.md'], ['docs/ra-soat-bao-mat.md: bảng vấn đề kèm cách sửa']],
+  '4.9': [[B, 'server/'], ['Script sao lưu và script khôi phục', 'Kết quả đã thử khôi phục thành công']],
+  // ---------- B5
+  '5.1': [[B, 'docs/yeu-cau.md', 'docs/user-flow.md', 'docs/api.md (nếu có)'], ['docs/ke-hoach-kiem-thu.md: tối thiểu 25 test case và bảng vai trò × chức năng']],
+  '5.2': [[B, 'src/core/', 'docs/ke-hoach-kiem-thu.md'], ['Bộ test Vitest cho src/core, chạy bằng npm test']],
+  '5.3': [[B, 'server/', 'docs/api.md', 'docs/ke-hoach-kiem-thu.md'], ['Bộ test API: phân quyền, dữ liệu sai, giao dịch']],
+  '5.4': [[B, 'Ứng dụng đang chạy'], ['docs/lighthouse.md: điểm trước và sau khi tối ưu', 'Các sửa đổi tối ưu trong mã']],
+  '5.5': [[B, 'Toàn bộ mã nguồn, package.json, tệp cấu hình, .env.example, .gitignore'], ['docs/truoc-khi-publish.md: checklist kèm bằng chứng từng mục']],
+  '5.6': [[B, 'docs/truoc-khi-publish.md', 'Tài khoản Vercel, Render và GitHub của bạn'], ['Giao diện đã đưa lên Vercel, máy chủ lên Render', 'Kết quả kiểm tra sau khi deploy']],
+  '5.7': [[B, 'Toàn bộ mã nguồn'], ['README.md', 'docs/huong-dan-su-dung.md', 'docs/van-hanh.md']],
+  '5.8': [['Thông báo lỗi và nhật ký (log) sau khi deploy do bạn dán vào'], ['Danh sách nguyên nhân có khả năng nhất', 'Cách kiểm tra nhanh trước khi sửa']],
+}
