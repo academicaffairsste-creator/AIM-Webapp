@@ -80,6 +80,12 @@ export default function App() {
   const { page, params, navigate } = useRoute()
   const { totals } = useStore()
   const { user, canPage, logout } = useAuth()
+  // Đăng xuất → sang thẳng màn hình đăng nhập (route dashboard khi chưa đăng nhập sẽ hiện Login)
+  const signOut = () => {
+    logout()
+    window.history.pushState(null, '', href('dashboard'))
+    window.dispatchEvent(new HashChangeEvent('hashchange'))
+  }
   const [palette, setPalette] = useState(false)
   const mainRef = useRef<HTMLElement>(null)
   const first = useRef(true)
@@ -166,7 +172,7 @@ export default function App() {
                 ) : null}
                 {/* Tài khoản: đã đăng nhập → nút đăng xuất (ở lại trang chủ); chưa → mở màn hình đăng nhập */}
                 {user ? (
-                  <button type="button" className="nav-search nav-account" onClick={logout} aria-label={`Sign out ${user.username}`} lang="en">
+                  <button type="button" className="nav-search nav-account" onClick={signOut} aria-label={`Sign out ${user.username}`} lang="en">
                     <span className="nav-avatar" aria-hidden="true" data-role={user.role}>
                       {user.initials}
                     </span>

@@ -41,19 +41,6 @@ function notify() {
   listeners.forEach((l) => l())
 }
 
-// Việc cần chạy ĐÚNG LÚC trang mới được vẽ (cùng một lượt cập nhật) – ví dụ đăng xuất: xoá phiên cùng lúc về trang chủ
-// để không loé màn hình đăng nhập của trang cũ trong lúc chuyển cảnh.
-let afterNav: (() => void) | null = null
-export function runWithNavigation(fn: () => void) {
-  afterNav = fn
-}
-function settle() {
-  notify()
-  const f = afterNav
-  afterNav = null
-  f?.()
-}
-
 function onHashChange() {
   const next = parse(window.location.hash).page
   const prev = lastPage
@@ -62,14 +49,14 @@ function onHashChange() {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   // Chỉ chạy hiệu ứng khi ĐỔI TRANG (lọc/sắp xếp trong cùng trang thì cập nhật ngay)
   if (next === prev || reduce || !doc.startViewTransition) {
-    settle()
+    notify()
     return
   }
   // to-app: trang chủ → nghiệp vụ · to-home: ngược lại · in-app: giữa các trang nghiệp vụ
   const kind = prev === 'home' ? 'to-app' : next === 'home' ? 'to-home' : 'in-app'
   const root = document.documentElement
   root.dataset.vt = kind
-  const t = doc.startViewTransition(() => flushSync(settle))
+  const t = doc.startViewTransition(() => flushSync(notify))
   t.finished.finally(() => {
     if (root.dataset.vt === kind) delete root.dataset.vt
   })
