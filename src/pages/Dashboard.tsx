@@ -171,7 +171,7 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
 
       {/* ---------- Bộ lọc phương thức ---------- */}
       <div className="dash-filter" role="group" aria-label="Lọc theo phương thức vận tải">
-        <span className="kicker">Transport mode</span>
+        <span className="kicker" lang="en">Transport mode</span>
         <div className="seg seg-lg">
           {(['ALL', ...MODES] as ModeFilter[]).map((m) => {
             const Icon = m === 'ALL' ? Layers : MODE_ICON[m]

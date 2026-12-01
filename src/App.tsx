@@ -4,6 +4,7 @@ import { ROLE_LABEL, useAuth } from './state/auth'
 import { CommandPalette } from './components/CommandPalette'
 import { ToastProvider } from './components/feedback'
 import { HelmSwitch } from './components/HelmSwitch'
+import { LangToggle } from './components/LangToggle'
 import { AppShell } from './components/AppShell'
 import { useStore } from './state/store'
 import { href, useRoute, type PageKey } from './state/router'
@@ -152,6 +153,7 @@ export default function App() {
                 ))}
               </nav>
               <div className="nav-right">
+                <LangToggle />
                 <HelmSwitch />
                 <button className="nav-search" onClick={() => setPalette(true)} aria-label="Tìm nhanh (Ctrl K)">
                   <Search size={15} aria-hidden="true" />

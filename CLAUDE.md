@@ -83,6 +83,13 @@ Quy ước: `core/` không được import từ `state/`, `components/`, `pages/
 `dist/` là bản build (đã có trong .gitignore) – không sửa tay.
 ```
 
+## Nút dịch EN | VI (2026-12-01, `core/i18n.ts`, `state/lang.ts`, `components/{LangToggle,Translator}.tsx`)
+- Nút EN | VI ở nav trang chủ, thanh trên các trang nghiệp vụ và góc phải trang Login; lựa chọn lưu ở `stockwise.lang`. Chỉ dịch chữ nằm trong phần tử `lang="en"` (nội dung nghiệp vụ tiếng Việt giữ nguyên); `translate="no"` thì bỏ qua.
+- Dịch bằng TỪ ĐIỂN cố định, chạy trong trình duyệt, không gọi dịch vụ ngoài: cụm khớp nguyên văn (`PHRASES`) → mẫu có số (`PATTERNS`) → dịch từng đoạn quanh ` | ` / ` · ` → `GLOSSARY`. KHÔNG dịch được thì giữ nguyên tiếng Anh; từ chuyên ngành/tên trang (`KEEP`: SKU, FIFO, ROP, DOH, Air/Road/Sea, Dashboard…) không bao giờ bị dịch.
+- **Thêm chữ tiếng Anh mới vào giao diện → phải thêm bản dịch vào `PHRASES` (hoặc `PATTERNS`)**, và nhớ gắn `lang="en"` cho phần tử chứa chữ đó; nếu không, chữ sẽ hiện nguyên tiếng Anh khi bật VI.
+- Bộ dịch chỉ sửa `nodeValue` của nút chữ (không thay phần tử) nên an toàn với React; aria-label/placeholder chưa được dịch.
+- Màn hình Login (2026-12-01): khối chữ bên trái theo ảnh mẫu người dùng gửi – kicker có vạch, tiêu đề serif (`--serif` = Playfair Display, ngoại lệ so với quy tắc Oswald/Inter) cụm cuối in nghiêng màu `--amber`.
+
 ## Layout trang nghiệp vụ (2026-11-22, theo ảnh dashboard mẫu "Nexora" người dùng gửi)
 - Phân tích, Tồn kho, Xuất nhập, Cảnh báo, Tham số dùng `AppShell`: thanh bên (logo, menu icon, Tham số + thẻ
   "Dữ liệu mẫu" ở đáy) + thanh trên (ô tìm Ctrl K, HelmSwitch, chuông, thẻ người dùng). Màu theo theme hiện tại.

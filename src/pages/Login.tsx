@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ChevronRight, KeyRound, UserRound } from 'lucide-react'
 import { ImageSlot } from '../components/ImageSlot'
+import { LangToggle } from '../components/LangToggle'
 import { TEST_ACCOUNT, useAuth } from '../state/auth'
 import { href } from '../state/router'
 
@@ -46,13 +47,16 @@ export default function Login() {
         STOCKWISE
       </a>
 
+      <LangToggle className="login-lang" />
+
       <section className="login-hello" lang="en">
+        <p className="lh-kicker">Supply chain · Inventory</p>
         <h2>
-          Welcome back to
-          <br />
-          your supply chain.
+          <span>Welcome back</span>
+          <span>to your</span>
+          <em>supply chain.</em>
         </h2>
-        <p>Sign in to track stock, record slips and act on alerts – all in one place.</p>
+        <p className="lh-sub">Sign in to track stock, record slips and act on alerts – all in one place.</p>
       </section>
 
       <main id="main" tabIndex={-1} className="login-pane">

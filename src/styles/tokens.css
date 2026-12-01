@@ -44,6 +44,7 @@
   --focus: #8fc2ff;
   --chart-grid: rgba(170, 190, 225, 0.12);
   --display: 'Oswald', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --serif: 'Playfair Display', 'Times New Roman', Georgia, serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --r: 8px;
   --r-lg: 12px;

@@ -1,6 +1,7 @@
 import type { ReactNode, Ref } from 'react'
 import { ArrowLeftRight, Bell, Boxes, Database, LayoutDashboard, LogOut, Search, Settings, Upload, type LucideIcon } from 'lucide-react'
 import { HelmSwitch } from './HelmSwitch'
+import { LangToggle } from './LangToggle'
 import { href, type PageKey } from '../state/router'
 import { ROLE_LABEL, useAuth } from '../state/auth'
 
@@ -96,6 +97,7 @@ export function AppShell({
             <kbd>Ctrl&nbsp;K</kbd>
           </button>
           <div className="top-right">
+            <LangToggle />
             <HelmSwitch />
             <a className="icon-btn bell" href={href('alerts')} aria-label={`Cảnh báo${critical ? `, ${critical} nghiêm trọng` : ''}`}>
               <Bell size={17} aria-hidden="true" />
