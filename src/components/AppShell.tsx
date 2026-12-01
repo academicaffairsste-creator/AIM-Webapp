@@ -2,7 +2,7 @@ import type { ReactNode, Ref } from 'react'
 import { ArrowLeftRight, Bell, Boxes, Database, LayoutDashboard, LogOut, Search, Settings, Upload, type LucideIcon } from 'lucide-react'
 import { HelmSwitch } from './HelmSwitch'
 import { LangToggle } from './LangToggle'
-import { href, type PageKey } from '../state/router'
+import { href, runWithNavigation, type PageKey } from '../state/router'
 import { ROLE_LABEL, useAuth } from '../state/auth'
 
 const MENU: { key: PageKey; label: string; icon: LucideIcon }[] = [
@@ -32,6 +32,12 @@ export function AppShell({
   children: ReactNode
 }) {
   const { user, can, canPage, logout } = useAuth()
+  // Đăng xuất → về trang chủ (không dừng ở trang nghiệp vụ rồi nhảy ra màn hình đăng nhập)
+  const signOut = () => {
+    runWithNavigation(logout)
+    window.history.pushState(null, '', href('home'))
+    window.dispatchEvent(new HashChangeEvent('hashchange'))
+  }
   return (
     <div className="shell">
       <aside className="side" aria-label="Thanh bên">
@@ -114,7 +120,7 @@ export function AppShell({
                     {ROLE_LABEL[user.role]} · {user.site}
                   </small>
                 </span>
-                <button type="button" className="icon-btn user-out" onClick={logout} aria-label={`Đăng xuất ${user.username}`} title="Đăng xuất">
+                <button type="button" className="icon-btn user-out" onClick={signOut} aria-label={`Đăng xuất ${user.username}`} title="Đăng xuất">
                   <LogOut size={15} aria-hidden="true" />
                 </button>
               </div>

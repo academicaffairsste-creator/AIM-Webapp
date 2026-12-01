@@ -142,6 +142,7 @@ Inventory, Transactions, Alerts, Settings** (thanh bên, nav trang chủ, Ctrl K
   chiết khấu bằng WarehouseSection). Mật khẩu lưu SHA-256("stockwise:<user>:<pass>").
 - Trang chủ công khai; trang nghiệp vụ chưa đăng nhập → Login; **đăng nhập xong LUÔN về Home** (pushState + phát
   hashchange đồng bộ để không nháy trang nghiệp vụ); không đủ quyền → "No access".
+- Đăng xuất (nút ở thanh trên trang nghiệp vụ hoặc nav trang chủ) → LUÔN về trang chủ: `runWithNavigation(logout)` trong `state/router.ts` xoá phiên đúng lượt vẽ trang chủ, để không loé màn hình đăng nhập của trang cũ.
 - Nav trang chủ: đã đăng nhập → nút "Sign out" (avatar + icon, ở lại Home); chưa → "Sign in". Icon Settings chỉ hiện khi có quyền.
 - Trang Login (2026-11-25, theo ảnh mẫu người dùng gửi): ảnh `login-bg.jpg` tràn màn hình, nửa trái rõ + lời chào
   tiếng Anh, nửa phải kính mờ (`backdrop-filter`) chứa form ô gạch chân + icon, nút viên nhộng, "Về trang chủ".
