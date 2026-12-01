@@ -130,8 +130,8 @@ Inventory, Transactions, Alerts, Settings** (thanh bên, nav trang chủ, Ctrl K
   cột + đường → không trục phụ, cột tầng dưới, đường tầng trên; cột xếp chồng → đoạn lớn ở gốc đậm, tổng in đậm trên đỉnh.
 
 ## Tài khoản & phân quyền (2026-11-25, `state/auth.tsx` – CHỈ phía trình duyệt, mức demo)
-- `admin`/Admin@123 toàn quyền · `thumua`/ThuMua@123 chỉ phiếu NHẬP (kèm NCC/giá/chiết khấu) + xem chiết khấu, không
-  Settings · `thukho`/ThuKho@123 chỉ phiếu XUẤT + import CSV (từ 2026-11-26 không tạo phiếu nhập), **không thấy bất cứ gì về chiết khấu** (Dashboard thay mục
+- `admin`/Admin@123 toàn quyền – ĐÂY LÀ TÀI KHOẢN DÙNG THỬ hiện sẵn (tên + mật khẩu + nút "Điền sẵn vào form") trên màn hình đăng nhập (`TEST_ACCOUNT` trong auth.tsx); các tài khoản khác KHÔNG hiện ở đâu trên giao diện · `thumua` (mật khẩu: xem account.txt, không đưa lên git) chỉ phiếu NHẬP (kèm NCC/giá/chiết khấu) + xem chiết khấu, không
+  Settings · `thukho` (mật khẩu: xem account.txt) chỉ phiếu XUẤT + import CSV (từ 2026-11-26 không tạo phiếu nhập), **không thấy bất cứ gì về chiết khấu** (Dashboard thay mục
   chiết khấu bằng WarehouseSection). Mật khẩu lưu SHA-256("stockwise:<user>:<pass>").
 - Trang chủ công khai; trang nghiệp vụ chưa đăng nhập → Login; **đăng nhập xong LUÔN về Home** (pushState + phát
   hashchange đồng bộ để không nháy trang nghiệp vụ); không đủ quyền → "No access".

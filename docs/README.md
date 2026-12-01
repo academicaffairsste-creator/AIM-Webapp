@@ -1,6 +1,7 @@
 # Danh mục tài liệu
 
-Tài liệu của dự án theo đúng bộ khung mà [bộ prompt](bai-giang/README.txt) tạo ra. Cột “Do prompt” là prompt trong bộ đó sinh ra tệp.
+Tài liệu của dự án. Cột “Do prompt” cho biết prompt nào sinh ra tệp.
+
 
 | Tệp | Do prompt | Trạng thái |
 |---|---|---|
@@ -21,4 +22,3 @@ Ghi chú:
 
 - Ứng dụng hiện ở trạng thái **cuối Bước 3 (Prototype)**: chưa có `server/` và các tài liệu của Bước 4–5 (`erd.md`, `api.md`, `ke-hoach-kiem-thu.md`…).
 - Ảnh mẫu thiết kế nằm ở `design/reference/` (kèm tài liệu chuẩn IBCS), mẫu phiếu ở `design/template/`, ảnh và video gốc ở `design/anh-goc/`.
-- Thư mục `docs/bai-giang/` chỉ có ở project này, không phải sản phẩm học viên tạo ra.

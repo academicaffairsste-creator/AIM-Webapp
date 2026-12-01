@@ -4,7 +4,7 @@ import type { PageKey } from './router'
 /**
  * TÀI KHOẢN & PHÂN QUYỀN (chỉ ở phía trình duyệt – mức demo).
  * Không có backend nên đây KHÔNG phải bảo mật thật: người rành kỹ thuật vẫn đọc được dữ liệu trong localStorage.
- * Mật khẩu lưu dạng SHA-256("stockwise:<user>:<pass>") để không nằm nguyên văn trong mã nguồn.
+ * Mật khẩu lưu dạng SHA-256("stockwise:<user>:<pass>") để không nằm nguyên văn trong mã nguồn (trừ tài khoản thử TEST_ACCOUNT, cố ý hiện trên màn hình đăng nhập).
  * Muốn bảo mật thật: cần máy chủ xác thực + API trả dữ liệu theo quyền.
  */
 export type Role = 'admin' | 'purchasing' | 'storekeeper'
@@ -45,6 +45,13 @@ export const ACCOUNTS: Account[] = [
   { username: 'thumua', name: 'Nhân viên thu mua', role: 'purchasing', initials: 'TM', site: 'Phòng mua hàng', hash: '0193004689ad398995d69572d6d2087eba81e32cd10ced28b172f4b22fd6f8a0' },
   { username: 'thukho', name: 'Thủ kho', role: 'storekeeper', initials: 'TK', site: 'Kho trung tâm HCM', hash: 'ba396d76adcb77cc74dd08c6c97d0167ca668c22c8cc078dcf0b1b1c18dc7005' },
 ]
+
+/**
+ * Tài khoản THỬ hiển thị sẵn trên màn hình đăng nhập (tên + mật khẩu) cho người dùng thử.
+ * Các tài khoản khác vẫn dùng được nhưng KHÔNG hiển thị ở đâu trên giao diện.
+ * Đổi tài khoản thử: sửa 2 dòng dưới (tài khoản phải có trong ACCOUNTS và đúng mật khẩu).
+ */
+export const TEST_ACCOUNT = { username: 'admin', password: 'Admin@123' } as const
 
 const KEY = 'stockwise.session.v1'
 

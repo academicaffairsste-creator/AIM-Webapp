@@ -442,26 +442,45 @@
   border-top: 1px solid var(--line);
   padding-top: 14px;
 }
-.login-demo summary {
-  cursor: pointer;
-  min-height: 24px;
+.login-demo h2 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
 }
-.login-demo ul {
-  margin: 10px 0 6px;
-  padding: 0;
-  list-style: none;
+.login-demo dl {
+  margin: 0 0 12px;
   display: grid;
   gap: 6px;
 }
-.login-demo li {
+.login-demo dl > div {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
 }
-.login-demo span {
-  color: var(--text);
+.login-demo dt {
+  color: var(--muted);
+}
+.login-demo dd {
+  margin: 0;
 }
 .login-demo code {
   color: var(--amber);
+  user-select: all;
+}
+.lg-fill {
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.lg-fill:active {
+  scale: 0.97;
 }
 @media (hover: hover) and (pointer: fine) {
   .lg-btn:hover {
@@ -469,6 +488,10 @@
     background: rgba(242, 165, 74, 0.12);
   }
   .lg-link:hover {
+    color: var(--amber);
+  }
+  .lg-fill:hover {
+    border-color: var(--amber);
     color: var(--amber);
   }
 }

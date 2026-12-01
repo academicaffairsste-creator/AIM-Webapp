@@ -9,6 +9,7 @@ account.txt
 .claude/settings.local.json
 data/backup/
 design/anh-goc/
-docs/bai-giang/tai-nguyen-hoc-vien/
+docs/bai-giang/
+tools/bai-giang/
 ~$*
 *.log

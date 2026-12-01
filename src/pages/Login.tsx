@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ChevronRight, KeyRound, UserRound } from 'lucide-react'
 import { ImageSlot } from '../components/ImageSlot'
-import { ACCOUNTS, ROLE_LABEL, useAuth } from '../state/auth'
+import { TEST_ACCOUNT, useAuth } from '../state/auth'
 import { href } from '../state/router'
 
 /**
@@ -28,6 +28,11 @@ export default function Login() {
     // để không hiện thoáng trang nghiệp vụ trước khi về Home.
     window.history.pushState(null, '', href('home'))
     window.dispatchEvent(new HashChangeEvent('hashchange'))
+  }
+  const fillTest = () => {
+    setUser(TEST_ACCOUNT.username)
+    setPass(TEST_ACCOUNT.password)
+    setErr('')
   }
   const invalid = err ? true : undefined
   const desc = err ? 'lg-err' : undefined
@@ -89,17 +94,26 @@ export default function Login() {
             </a>
           </div>
 
-          <details className="login-demo">
-            <summary>Tài khoản dùng thử</summary>
-            <ul>
-              {ACCOUNTS.map((a) => (
-                <li key={a.username}>
-                  <span>{ROLE_LABEL[a.role]}</span> <code>{a.username}</code>
-                </li>
-              ))}
-            </ul>
-            <p>Mật khẩu xem trong README (mục Tài khoản).</p>
-          </details>
+          <section className="login-demo" aria-labelledby="lg-demo-h">
+            <h2 id="lg-demo-h">Tài khoản dùng thử</h2>
+            <dl>
+              <div>
+                <dt>Tên đăng nhập</dt>
+                <dd>
+                  <code>{TEST_ACCOUNT.username}</code>
+                </dd>
+              </div>
+              <div>
+                <dt>Mật khẩu</dt>
+                <dd>
+                  <code>{TEST_ACCOUNT.password}</code>
+                </dd>
+              </div>
+            </dl>
+            <button type="button" className="lg-fill" onClick={fillTest}>
+              Điền sẵn vào form
+            </button>
+          </section>
         </form>
       </main>
     </div>

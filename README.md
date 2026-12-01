@@ -47,9 +47,9 @@ Trang chủ ai cũng xem được; các trang nghiệp vụ yêu cầu đăng nh
 
 | Vai trò | Đăng nhập | Mật khẩu | Được làm |
 |---|---|---|---|
-| **Admin** | `admin` | `Admin@123` | Toàn quyền: mọi trang, Settings, thêm SKU, nhập + xuất, import CSV, xem chiết khấu |
-| **Thu mua** | `thumua` | `ThuMua@123` | Chỉ tạo **phiếu nhập** (kèm NCC, giá, chiết khấu); xem phân tích chiết khấu; xem Inventory/Alerts; không có Settings |
-| **Thủ kho** | `thukho` | `ThuKho@123` | Tạo phiếu **xuất kho** (phiếu nhập do Thu mua tạo), import CSV; **không thấy chiết khấu** ở bất kỳ đâu – Dashboard thay bằng biểu đồ vận hành kho (số phiếu/ngày, SKU xuất nhiều, tồn theo điều kiện bảo quản) |
+| **Admin** (tài khoản dùng thử, hiện sẵn trên màn hình đăng nhập) | `admin` | `Admin@123` | Toàn quyền: mọi trang, Settings, thêm SKU, nhập + xuất, import CSV, xem chiết khấu |
+| **Thu mua** | (do Admin cấp) | (do Admin cấp) | Chỉ tạo **phiếu nhập** (kèm NCC, giá, chiết khấu); xem phân tích chiết khấu; xem Inventory/Alerts; không có Settings |
+| **Thủ kho** | (do Admin cấp) | (do Admin cấp) | Tạo phiếu **xuất kho** (phiếu nhập do Thu mua tạo), import CSV; **không thấy chiết khấu** ở bất kỳ đâu – Dashboard thay bằng biểu đồ vận hành kho (số phiếu/ngày, SKU xuất nhiều, tồn theo điều kiện bảo quản) |
 
 > ⚠️ Đây là phân quyền **phía trình duyệt, mức demo**: chưa có máy chủ nên người rành kỹ thuật vẫn đọc được dữ liệu
 > trong localStorage. Hãy đổi mật khẩu (mã băm trong `src/state/auth.tsx`) và dựng backend trước khi dùng thật.
@@ -118,7 +118,6 @@ public/images/  ảnh minh hoạ bạn tự bổ sung (danh sách tên file tron
 public/videos/  video nền trang chủ (hero.mp4)
 docs/           tài liệu dự án (README.md là danh mục + trạng thái)
 design/         reference/ (ảnh mẫu reference.png, tài liệu IBCS) · wireframes/ · template/ (mẫu phiếu) · anh-goc/ (ảnh, video gốc)
-docs/bai-giang/      bộ prompt dạy tạo web app này (riêng project, không thuộc ứng dụng) – xem docs/bai-giang/README.txt
 .claude/        skill dùng cho Claude Code
 CLAUDE.md       hướng dẫn cho Claude Code
 MEMORY.md       ghi nhớ về dự án và người dùng
