@@ -454,7 +454,7 @@ select.input option {
 }
 .alert-item {
   display: grid;
-  grid-template-columns: 3px 1fr auto;
+  grid-template-columns: 3px minmax(0, 1fr) auto;
   gap: 16px;
   align-items: center;
   padding: 14px 16px;
@@ -463,7 +463,7 @@ select.input option {
   background: var(--bg-2);
 }
 .alert-item.compact {
-  grid-template-columns: 3px 1fr;
+  grid-template-columns: 3px minmax(0, 1fr);
   padding: 12px 14px;
 }
 .alert-item .bar {

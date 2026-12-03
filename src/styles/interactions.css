@@ -42,8 +42,8 @@
     animation: fade-only 200ms ease both;
     animation-delay: 0ms;
   }
-  dialog.sheet.side,
-  dialog.sheet.center,
+  dialog.sheet.sheet-side,
+  dialog.sheet.sheet-center,
   .toast {
     transform: none !important;
   }

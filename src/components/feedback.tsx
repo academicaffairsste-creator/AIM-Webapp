@@ -64,7 +64,8 @@ export function Sheet({
   return (
     <dialog
       ref={ref}
-      className={`sheet ${variant}${wide ? ' wide' : ''}`}
+      // lớp "sheet-<kiểu>" (KHÔNG dùng "side" trần: trùng lớp thanh bên .side của AppShell → nhận nhầm kiểu + view-transition-name)
+      className={`sheet sheet-${variant}${wide ? ' wide' : ''}`}
       aria-label={label}
       onClose={onClose}
       onCancel={(e) => {

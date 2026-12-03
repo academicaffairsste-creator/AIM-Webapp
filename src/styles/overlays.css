@@ -19,18 +19,19 @@ dialog.sheet::backdrop {
 dialog.sheet:not([open]) {
   display: none;
 }
-dialog.sheet.side {
+dialog.sheet.sheet-side {
   margin: 0 0 0 auto;
   width: min(640px, 100%);
+  max-width: 100%; /* bỏ giới hạn mặc định của trình duyệt (hẹp hơn màn hình 2em) – trên điện thoại ngăn phải phủ kín */
   height: 100dvh;
   border-left: 1px solid var(--line-strong);
   transform: translateX(100%);
   transition: transform 340ms var(--ease-drawer);
 }
-dialog.sheet.side[open] {
+dialog.sheet.sheet-side[open] {
   transform: none;
 }
-dialog.sheet.center {
+dialog.sheet.sheet-center {
   width: min(680px, calc(100% - 24px));
   border: 1px solid var(--line-strong);
   border-radius: var(--r-lg);
@@ -38,21 +39,21 @@ dialog.sheet.center {
   transform: scale(0.96);
   transition: opacity 200ms ease, transform 220ms var(--ease-out);
 }
-dialog.sheet.center[open] {
+dialog.sheet.sheet-center[open] {
   opacity: 1;
   transform: none;
 }
-dialog.sheet.palette {
+dialog.sheet.sheet-palette {
   width: min(560px, calc(100% - 24px));
   margin-top: 12vh;
   border: 1px solid var(--line-strong);
   border-radius: var(--r-lg);
 }
 @starting-style {
-  dialog.sheet.side[open] {
+  dialog.sheet.sheet-side[open] {
     transform: translateX(100%);
   }
-  dialog.sheet.center[open] {
+  dialog.sheet.sheet-center[open] {
     opacity: 0;
     transform: scale(0.96);
   }
@@ -63,7 +64,7 @@ dialog.sheet.palette {
 .sheet-body {
   padding: 28px;
 }
-.sheet.palette .sheet-body {
+.sheet.sheet-palette .sheet-body {
   padding: 0;
 }
 .sheet-head {
@@ -163,7 +164,7 @@ dialog.sheet.palette {
 }
 
 /* ---------- Pop-up phiếu nhập / xuất nhiều dòng ---------- */
-dialog.sheet.center.wide {
+dialog.sheet.sheet-center.wide {
   width: min(1080px, calc(100% - 24px));
   max-height: calc(100dvh - 32px);
 }

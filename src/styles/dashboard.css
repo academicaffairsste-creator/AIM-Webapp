@@ -9,6 +9,8 @@
 
 .dash {
   display: grid;
+  /* minmax(0,1fr): cột KHÔNG giãn theo biểu đồ bên trong (lỗi tràn ngang trên điện thoại) */
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   container-type: inline-size; /* để banner tính chiều cao theo bề ngang (cqw) */
 }
@@ -683,7 +685,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .dash-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .banner-copy {
     max-width: 55%;

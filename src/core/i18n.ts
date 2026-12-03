@@ -102,6 +102,10 @@ export const PHRASES: Record<string, string> = {
   'Quick filters': 'Bộ lọc nhanh',
   'Filter by category, movement speed and status': 'Lọc theo nhóm hàng, tốc độ luân chuyển và trạng thái',
   'Add new SKU': 'Thêm SKU mới',
+  Recommendations: 'Khuyến nghị',
+  'Stock level, last 90 days': 'Mức tồn kho 90 ngày gần nhất',
+  'Against safety stock and reorder point': 'So với tồn kho an toàn và điểm đặt hàng lại',
+  'Batches on hand (FIFO)': 'Các lô đang tồn (FIFO)',
   // --- Transactions
   'Stock movements': 'Biến động kho',
   'Create goods receipts and goods issues with many products per slip – totals are calculated automatically and every slip can be downloaded as PDF or Word.':
@@ -144,6 +148,8 @@ export const PATTERNS: Array<[RegExp, (...m: string[]) => string]> = [
   [/^(\d[\d.,]*) out$/, (_m, n) => `${n} xuất`],
   [/^slow < (\d+)$/, (_m, n) => `slow < ${n}`],
   [/^Showing the latest (\d[\d.,]*) lines$/, (_m, n) => `Hiển thị ${n} dòng mới nhất`],
+  [/^Shelf life (\d+) days$/, (_m, n) => `Hạn dùng ${n} ngày`],
+  [/^Lead time (\d+)±(\d+) days$/, (_m, a, b) => `Lead time ${a}±${b} ngày`],
   [/^total ≈ (.+) \(up to order-up-to level\)$/, (_m, v) => `tổng ≈ ${v} (đến mức order-up-to)`],
 ]
 

@@ -211,6 +211,18 @@ find-skills · frontend-design · vercel-react-best-practices · web-design-guid
 improve-animations · review-animations. Chúng chạy với toàn quyền agent – xem nội dung trước khi cài thêm.
 Chỉ cài skill từ nguồn uy tín (vercel-labs, anthropics, tác giả có lượt cài cao); khoá phiên bản trong `skills-lock.json`.
 
+## Điện thoại (2026-12-03, khối cuối `styles/responsive.css`)
+- Phải chạy tốt ở chiều rộng CSS của các đời iPhone: 375 (mini, X/XS/11 Pro) · 390/393 · 402 · 414 · 420 (Air) · 428/430 · 440 (Pro Max)
+  · 466/626 (Duo). Tất cả ≤ 760px. Có `viewport-fit=cover` → chừa tai thỏ/thanh Home bằng `env(safe-area-inset-*)`.
+- Nav trang chủ trên điện thoại: hàng 1 logo + EN|VI + HelmSwitch + nút tài khoản (chỉ biểu tượng), hàng 2 menu trang; ẩn Ctrl K và
+  icon Settings. Thanh trên app: ẩn chuông (đã có mục Alerts ở hàng menu). Thẻ chỉ số 2 cột; thẻ cảnh báo đưa nút "Chi tiết" xuống dưới.
+- Lưới chứa biểu đồ PHẢI dùng `minmax(0, 1fr)` (không dùng `1fr` trần / lưới không khai báo cột) – nếu không cột giãn theo biểu đồ và
+  trang tràn ngang (lỗi cũ của Dashboard).
+- Lớp của `<Sheet>` là `sheet sheet-side|sheet-center|sheet-palette` – KHÔNG dùng lớp `side` trần: trùng `.side` (thanh bên AppShell)
+  làm ngăn chi tiết nhận nhầm kiểu thanh bên và trùng `view-transition-name`.
+- Kiểm tra điện thoại: Chrome headless không thu cửa sổ dưới ~500px → đặt trang vào `<iframe width=375..440>` trong một trang tạm
+  ở `public/` (xoá sau khi dùng), chụp màn hình và đo phần tử có `right > clientWidth`.
+
 ## Cách kiểm tra thay đổi
 1. `npm run build` phải xanh.
 2. Chụp màn hình bằng Chrome headless để xem giao diện thật:

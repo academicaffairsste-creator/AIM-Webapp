@@ -62,10 +62,134 @@
   .steps {
     grid-template-columns: 1fr;
   }
-  dialog.sheet.side {
+  dialog.sheet.sheet-side {
     width: 100%;
   }
   .sheet-body {
     padding: 20px;
+  }
+}
+
+/* ---------- Điện thoại (2026-12-03) ----------
+   Chiều rộng CSS của các đời iPhone: 375 (mini, X/XS/11 Pro) · 390/393 (12–16, 16e/17e) · 402 (16 Pro, 17, 17 Pro, 18 Pro)
+   · 414 (XR/11, XS Max/11 Pro Max) · 420 (Air) · 428/430 (Plus, Pro Max cũ) · 440 (16–18 Pro Max) · 466/626 (Duo ngoài/trong).
+   Tất cả ≤ 760px nên dùng chung khối này. viewport-fit=cover → chừa vùng tai thỏ / thanh Home bằng env(safe-area-inset-*). */
+@media (max-width: 760px) {
+  /* Nav trang chủ: hàng 1 = logo + nút, hàng 2 = menu trang (cuộn ngang nếu cần) */
+  .nav {
+    flex-wrap: wrap;
+    height: auto;
+    column-gap: 8px;
+    row-gap: 0;
+    padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  }
+  .nav .brand {
+    order: 1;
+    font-size: 18px;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .nav-right {
+    order: 2;
+    margin-left: auto;
+    gap: 4px;
+  }
+  /* nút đăng xuất chỉ còn biểu tượng (bỏ avatar) để vừa 375px */
+  .nav-account .nav-avatar {
+    display: none;
+  }
+  .nav-links {
+    order: 3;
+    flex-basis: 100%;
+    gap: 22px;
+  }
+  /* bớt nút cho vừa 375px: tìm nhanh (Ctrl K) và Settings đã có trong ứng dụng */
+  .nav-search:not(.nav-account),
+  .nav-icon {
+    display: none;
+  }
+  /* nút Sign in / Sign out chỉ còn biểu tượng; chữ vẫn còn cho trình đọc màn hình */
+  .nav-account-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .hero {
+    padding-top: 132px;
+  }
+  /* nút tạm dừng video: xuống ngang hàng dòng giờ, không đè menu */
+  .video-toggle {
+    top: 130px;
+  }
+  /* nút EN | VI gọn hơn để logo + nút vừa một hàng ở 375px */
+  .lang-toggle button {
+    min-width: 30px;
+    padding: 0 7px;
+  }
+
+  /* Thanh trên các trang nghiệp vụ: chuông trùng với mục Alerts ở hàng menu → ẩn cho vừa */
+  .top-right {
+    gap: 6px;
+  }
+  .top-right .bell {
+    display: none;
+  }
+  .shell-content {
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+
+  /* Thẻ chỉ số: 2 thẻ một hàng, gọn hơn */
+  .stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .stat-card {
+    padding: 14px;
+    gap: 4px 10px;
+  }
+  .stat-ico {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+  .stat-ico svg {
+    width: 16px;
+    height: 16px;
+  }
+  .stat-value {
+    font-size: 22px;
+  }
+  .stat-foot {
+    min-height: 0;
+  }
+  .stat-foot .spark {
+    display: none;
+  }
+  .stat-delta {
+    font-size: 11.5px;
+    flex-wrap: wrap;
+  }
+
+  /* Thẻ cảnh báo: nút "Chi tiết" xuống dưới nội dung thay vì chiếm một cột */
+  .alert-item {
+    grid-template-columns: 3px minmax(0, 1fr);
+    gap: 10px 12px;
+  }
+  .alert-item > .btn {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .alert-item > .bar {
+    grid-row: span 2;
+  }
+
+  /* Nhóm nút chọn (seg) không tràn mép: xuống dòng trong chính nó */
+  .seg {
+    max-width: 100%;
+    flex-wrap: wrap;
   }
 }
