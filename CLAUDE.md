@@ -171,7 +171,15 @@ Inventory, Transactions, Alerts, Settings** (thanh bên, nav trang chủ, Ctrl K
   `[NGOẶC VUÔNG]`). Định dạng docx ĐƠN GIẢN: chữ đen, không tô màu, mỗi prompt một khung viền mảnh.
 - Cả hai bản sinh từ MỘT nguồn `tools/bai-giang/b0..b5.cjs`: `T('đã điền', '[tự điền]')` cho ra cả hai; `{ only: 'ready' | 'sample' }` cho prompt chỉ
   có ở một bản. Sửa rồi chạy `node tools/bai-giang/build.cjs docs/bai-giang` (có kiểm tra tự động). Không sửa tay trong Word. Xem `docs/bai-giang/README.txt`.
-- Mỗi prompt tự mở đầu bằng khối ĐẦU VÀO / ĐẦU RA lấy từ `tools/bai-giang/io.cjs` (thiếu id là lint báo lỗi); `quytrinh.cjs` dựng `docs/bai-giang/Quy-trinh-hoc-vien.docx` (quy trình, công cụ, tệp vào–ra theo bước). Thêm/đổi tệp của một prompt thì sửa `io.cjs` và bảng trong `quytrinh.cjs`.
+- **Cấu trúc prompt (2026-12-07) theo `docs/bai-giang/Tong_hop_Structure_Prompt_30_11.docx`** (tệp của người dùng, không sửa): mỗi prompt có
+  1 Mục tiêu & vai trò · 2 Input · 3 Nhiệm vụ · 4 Requirements/Rule · 5 Outputs; thêm tệp `A-Instruction-Project.docx` (instruction cả dự án + grill-me).
+  Dựng bởi `struct.cjs` (tự phân loại dòng gốc của b0..b5 vào từng mục), `meta.cjs` (mục tiêu + ví dụ tốt/xấu từng prompt), `io.cjs` (đầu vào/ra),
+  `instruction.cjs`. Prompt mới → thêm cả `meta.cjs` và `io.cjs` (thiếu là lint báo lỗi). `quytrinh.cjs` dựng `Quy-trinh-hoc-vien.docx`.
+- **Bộ prompt MỚI dạng Markdown (2026-12-09): `bai_giang/prompts/`** (thư mục gốc, KHÔNG đưa lên Git – đã có trong .gitignore): 00-README + 7 giai đoạn (01 Claude/memory/dữ liệu · 02 wireframe · 03 UI/UX · 04 frontend · 05 backend Supabase · 06 GitHub · 07 Vercel). Mỗi prompt ghi rõ công cụ (Claude Code / Claude Design / Làm tay), tệp cần chuẩn bị, kết quả, theo khung 5 mục. Sửa tay trực tiếp các tệp .md (không có mã dựng). Giai đoạn 5–7 dùng dịch vụ ngoài: đối chiếu tài liệu chính thức khi giao diện khác.
+- **Bộ tài liệu theo cấu trúc FSA (2026-12-10)** ở `D:\Phuc Documents\Claude Code Training (DLLT)\AIM\Webapp` (ngoài dự án): HUONG DAN.docx + 10 thư mục
+  "Buoc n …" (Prompt n - ….docx, Xem trước.docx, Copy vào Project/). Khác FSA: Bước 3 tự làm wireframe bằng **Claude Design** (22 ảnh PNG
+  vào docs/wireframe/). Mã dựng: `bai_giang/aim-webapp-src/` (steps.cjs = nội dung, build.cjs = dựng + chép tài nguyên từ dự án);
+  chạy `node bai_giang/aim-webapp-src/build.cjs`. CLAUDE.md học viên tạo ra KHÔNG được có thư mục bai_giang.
 - Prompt phải khớp hành vi thật của StockWise (công thức engine, ngưỡng, quyền, tên tệp). Đổi app thì cập nhật prompt tương ứng.
 - Các prompt CHƯA được chạy lại toàn bộ từ thư mục trống – nói rõ điều này khi giao cho người khác.
 
