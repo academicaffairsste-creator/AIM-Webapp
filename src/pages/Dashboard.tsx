@@ -31,7 +31,8 @@ import type { PageKey } from '../App'
 
 type ModeFilter = Mode | 'ALL'
 const MODE_ICON: Record<Mode, LucideIcon> = { AIR: Plane, ROAD: Truck, SEA: Ship }
-const STATUS_TONE: Record<ShipStatus, string> = { delivered: 'ok', delayed: 'warn', transit: 'sea', scheduled: 'muted' }
+// Chỉ trạng thái cần chú ý mới có màu; đang chạy / đã giao / lên lịch để màu trung tính
+const STATUS_TONE: Record<ShipStatus, string> = { delivered: 'muted', delayed: 'warn', transit: 'muted', scheduled: 'muted' }
 const CLASSES = ['FAST', 'MEDIUM', 'SLOW', 'DEAD'] as const
 const CLASS_NAME: Record<(typeof CLASSES)[number], string> = { FAST: 'Fast', MEDIUM: 'Trung bình', SLOW: 'Slow', DEAD: 'Không luân chuyển' }
 const WEEKDAY = new Intl.DateTimeFormat('vi-VN', { weekday: 'short', day: '2-digit', month: '2-digit' })
@@ -45,11 +46,6 @@ function weekly(list: Shipment[], now: Date, pick: (s: Shipment) => number, week
     if (w >= 0 && w < weeks) out[weeks - 1 - w] += pick(s)
   }
   return out
-}
-
-function greeting(time: string) {
-  const h = Number(time.slice(0, 2))
-  return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
 }
 
 export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => void }) {
@@ -138,13 +134,13 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
       <section className="banner" aria-labelledby="dash-title">
         <div className="banner-copy">
           <p className="banner-hi" lang="en">
-            {greeting(time)} · {time} GMT+7
+            Ho Chi Minh City · <time>{time}</time> GMT+7
           </p>
           <h1 id="dash-title" className="banner-title" lang="en">
-            Let’s keep stock moving today.
+            Stock and transport overview
           </h1>
           <p className="banner-sub" lang="en">
-            Here’s what’s happening across your inventory and transport network.
+            Stock value, turnover and shipments across Air, Road and Sea
           </p>
         </div>
         {/* Ảnh banner tràn nửa phải theo bộ lọc: All = ghép 3, còn lại chỉ ảnh của phương thức đó; tự đổi sáng/tối.
@@ -205,7 +201,7 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
       </div>
 
       {/* ---------- Dòng hàng + chuyến sắp chạy ---------- */}
-      <div className="dash-grid">
+      <div className="dash-grid is-fill">
         <Card
           title="Goods flow"
           sub={ibcsSub('Units per week', 'AC', modeName)}
@@ -218,7 +214,7 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
           }
         >
           {/* IBCS – biểu đồ đường: nối đoạn thẳng, không marker, không lưới/trục Y; nhãn điểm mốc + tên chuỗi ở cuối đường */}
-          <div className="ibcs-chart" style={{ height: 280 }} role="img" aria-label={`Dòng hàng ${weeks} tuần, ${modeName}: tuần gần nhất nhập ${fmtInt(flow[flow.length - 1].in)}, xuất ${fmtInt(flow[flow.length - 1].out)} đơn vị.`}>
+          <div className="ibcs-chart chart-fill" role="img" aria-label={`Dòng hàng ${weeks} tuần, ${modeName}: tuần gần nhất nhập ${fmtInt(flow[flow.length - 1].in)}, xuất ${fmtInt(flow[flow.length - 1].out)} đơn vị.`}>
             <ResponsiveContainer>
               <LineChart data={flow} margin={{ left: 16, right: 96, top: 24, bottom: 0 }}>
                 <XAxis dataKey="label" tickLine={false} axisLine={{ stroke: K.axis, strokeWidth: 1 }} tick={{ fill: K.muted, fontSize: 11 }} interval="preserveStartEnd" minTickGap={12} />
@@ -251,7 +247,7 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
                       {MODE_LABEL[r.mode]} · {WEEKDAY.format(parseISO(r.depart))} · ~{fmtInt(r.units)} đv
                     </small>
                   </div>
-                  <span className={`pill ${inDays <= 1 ? 'tone-warn' : 'tone-muted'}`}>{inDays <= 0 ? 'Hôm nay' : inDays === 1 ? 'Ngày mai' : `${inDays} ngày`}</span>
+                  <span className={inDays <= 0 ? 'pill tone-warn' : 'when'}>{inDays <= 0 ? 'Hôm nay' : inDays === 1 ? 'Ngày mai' : `${inDays} ngày`}</span>
                 </li>
               )
             })}
@@ -261,7 +257,7 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
       </div>
 
       {/* ---------- Chi phí + lịch ---------- */}
-      <div className="dash-grid">
+      <div className="dash-grid is-fill">
         <Card title="Logistics cost breakdown" sub={ibcsSub('VND', 'AC last 30 days', 'Δ vs. previous 30 days', modeName)}>
           <div className="cost-wrap">
             <dl className="cost-total">
@@ -380,7 +376,7 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
                     {l.shipments} chuyến · {fmtInt(l.units)} đv · TB {fmtNum(l.avgTransit, 1)} ngày
                   </small>
                 </div>
-                <span className={`pill ${l.onTime >= 0.9 ? 'tone-ok' : 'tone-warn'}`} title="Tỉ lệ đúng hạn">
+                <span className={l.onTime >= 0.9 ? 'when' : 'pill tone-warn'} title="Tỉ lệ đúng hạn">
                   {fmtNum(l.onTime * 100, 0)}%
                 </span>
               </li>

@@ -44,8 +44,8 @@ const Row = memo(function Row({ m, onOpen }: { m: SkuMetrics; onOpen: (sku: stri
       <td className="num">{fmtNum(m.turnover)}x</td>
       <td className="num">{fmtNum(m.avgAge, 0)}d</td>
       <td className="num">{fmtInt(m.safetyStock)}</td>
-      <td>
-        <ClassBadge c={m.class} /> <span className={`abc ${m.abc}`} title={`Nhóm ABC: ${m.abc}`}>{m.abc}</span>
+      <td className="cls-cell">
+        <ClassBadge c={m.class} /><span className={`abc ${m.abc}`} title={`Nhóm ABC: ${m.abc}`}>{m.abc}</span>
       </td>
       <td>
         <StatusBadge s={m.status} />
@@ -260,7 +260,7 @@ export default function Inventory({ sku }: { sku: string | null }) {
           ) : null}
         </div>
         <div className="table-wrap" tabIndex={0} role="region" aria-label="Bảng tồn kho theo SKU">
-          <table>
+          <table className="table-inv">
             <caption className="visually-hidden">Tồn kho theo SKU, sắp xếp theo cột đã chọn</caption>
             <thead>
               <tr>

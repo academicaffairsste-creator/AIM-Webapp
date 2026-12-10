@@ -2,6 +2,7 @@ import type { ReactNode, Ref } from 'react'
 import { ArrowLeftRight, Bell, Boxes, Database, LayoutDashboard, LogOut, Search, Settings, Upload, type LucideIcon } from 'lucide-react'
 import { HelmSwitch } from './HelmSwitch'
 import { LangToggle } from './LangToggle'
+import { SiteFooter } from './SiteFooter'
 import { href, type PageKey } from '../state/router'
 import { ROLE_LABEL, useAuth } from '../state/auth'
 
@@ -123,6 +124,7 @@ export function AppShell({
         </header>
         <main id="main" ref={mainRef} tabIndex={-1} className="shell-content page-anim">
           {children}
+          <SiteFooter compact />
         </main>
       </div>
     </div>

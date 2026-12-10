@@ -32,7 +32,6 @@ export function StatCard({
   value,
   delta,
   goodWhen = 'up',
-  spark,
   tone = 'sea',
   hint,
 }: {
@@ -60,14 +59,14 @@ export function StatCard({
         {delta !== undefined && Number.isFinite(delta) ? (
           <p className={`stat-delta ${good ? 'is-good' : 'is-bad'}`} title="So với 30 ngày trước đó">
             {up ? <ArrowUpRight size={13} aria-hidden="true" /> : <ArrowDownRight size={13} aria-hidden="true" />}
-            {fmtNum(Math.abs(delta) * 100, 0)}%<span className="muted">kỳ trước</span>
+            {fmtNum(Math.abs(delta) * 100, 0)}%<span className="muted">so với 30 ngày trước</span>
           </p>
         ) : hint ? (
           <p className="stat-delta muted">{hint}</p>
         ) : (
           <span />
         )}
-        {spark ? <Sparkline data={spark} tone={tone} /> : null}
+        {/* sparkline đã bỏ khỏi thẻ (2026-12-10): thẻ chỉ giữ nhãn · số · độ lệch, xu hướng xem ở biểu đồ Goods flow */}
       </div>
     </section>
   )

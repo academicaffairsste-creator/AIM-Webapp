@@ -189,35 +189,36 @@
   font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
-  color: var(--amber);
-  background: var(--accent-soft);
+  /* Nhãn trầm: chấm màu mang ý nghĩa, chữ trung tính – chỉ "Nghiêm trọng" giữ chữ đỏ (2026-12-10) */
+  padding-inline: 0;
+  color: var(--soft);
+  background: none;
 }
 .badge::before {
   content: '';
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--t, var(--amber));
 }
 .badge.FAST,
 .badge.ok {
-  color: var(--ok);
-  background: rgba(70, 192, 138, 0.13);
+  --t: var(--ok);
 }
 .badge.MEDIUM,
 .badge.info {
-  color: var(--sea);
-  background: rgba(90, 169, 255, 0.13);
+  --t: var(--sea);
 }
 .badge.SLOW,
 .badge.warning {
-  color: var(--warn);
-  background: rgba(232, 177, 60, 0.14);
+  --t: var(--warn);
 }
 .badge.DEAD,
 .badge.critical {
+  --t: var(--crit);
+}
+.badge.critical {
   color: var(--crit);
-  background: rgba(255, 107, 91, 0.13);
 }
 .badges {
   display: flex;
@@ -237,8 +238,24 @@
   border: 1px solid var(--line);
 }
 .abc.A {
-  color: var(--amber);
-  border-color: rgba(242, 165, 74, 0.4);
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+/* Cột Phân loại: nhãn + ABC trên một dòng (trước bị xuống dòng, đẩy bảng tràn mất cột Trạng thái) */
+td.cls-cell {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+td.cls-cell .abc {
+  margin-left: 8px;
+}
+/* Bảng Tồn kho 10 cột: đệm ngang gọn hơn để vừa khung 1440px, không phải cuộn ngang mới thấy Trạng thái */
+table.table-inv th,
+table.table-inv td {
+  padding-inline: 8px;
+}
+table.table-inv th {
+  letter-spacing: 0.08em;
 }
 
 /* Nút */

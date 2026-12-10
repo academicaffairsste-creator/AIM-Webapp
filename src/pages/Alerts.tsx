@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { AlertOctagon, AlertTriangle, CalendarClock, Download, ShoppingCart } from 'lucide-react'
 import { StatCard } from '../components/StatCard'
 import { Card, ClassBadge, downloadCSV } from '../components/ui'
-import { levelRank } from '../core/engine'
+import { CLASS_LABEL, levelRank } from '../core/engine'
 import { fmtInt, fmtMoney } from '../core/format'
 import { href } from '../state/router'
 import { useStore } from '../state/store'
@@ -114,7 +114,8 @@ export default function Alerts({ go }: { go: (p: PageKey, sku?: string) => void 
                   <b>{m.product.name}</b>
                   <span className="sku">{m.product.sku}</span>
                   <span className={`badge ${a.level}`}>{a.title}</span>
-                  <ClassBadge c={m.class} />
+                  {/* bỏ nhãn phân loại khi tiêu đề cảnh báo đã nói cùng ý (vd "Hàng không luân chuyển" + "Không luân chuyển") */}
+                  {a.title.toLowerCase().includes(CLASS_LABEL[m.class].toLowerCase()) ? null : <ClassBadge c={m.class} />}
                 </div>
                 <div className="muted" style={{ marginTop: 4 }}>
                   {a.detail}

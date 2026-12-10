@@ -5,6 +5,7 @@ import { CommandPalette } from './components/CommandPalette'
 import { ToastProvider } from './components/feedback'
 import { HelmSwitch } from './components/HelmSwitch'
 import { LangToggle } from './components/LangToggle'
+import { SiteFooter } from './components/SiteFooter'
 import { AppShell } from './components/AppShell'
 import { useStore } from './state/store'
 import { href, useRoute, type PageKey } from './state/router'
@@ -191,15 +192,7 @@ export default function App() {
               <Home />
             </main>
           </div>
-          <footer className="foot">
-            <p className="foot-left" lang="en">
-              <span className="foot-line" aria-hidden="true" />
-              Inventory management for FMCG supply chains
-            </p>
-            <p className="kicker foot-right" translate="no">
-              StockWise / FMCG
-            </p>
-          </footer>
+          <SiteFooter />
           {paletteEl}
         </div>
       </ToastProvider>

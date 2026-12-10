@@ -83,6 +83,22 @@ Quy ước: `core/` không được import từ `state/`, `components/`, `pages/
 `dist/` là bản build (đã có trong .gitignore) – không sửa tay.
 ```
 
+## Chân trang (2026-12-10, `components/SiteFooter.tsx`)
+- Dùng ở trang chủ và cuối vùng nội dung mọi trang nghiệp vụ (`compact`). Hàng trên: dòng giới thiệu + "StockWise / FMCG"; hàng dưới: dải chứng nhận
+  (Vietnam Top Brands 2025 · D-U-N-S · IEEE Computer Society Partner) bên trái, logo StartTrain dưới bên phải.
+- Mỗi ảnh 2 bản: `footer-badges-light.png` / `logo-starttrain-light.png` (xanh đậm, nền sáng) và `-dark` (trắng, nền tối);
+  CSS `.only-light/.only-dark` ẩn hiện theo `html[data-theme]`. Logo gốc ở `design/logo/` (_4 màu ngang, _3 trắng ngang).
+- Web KHÔNG dùng font Quicksand (chỉ Oswald, Inter, Playfair Display).
+
+## Rà giao diện "unslop" (2026-12-10)
+- Màu chỉ dùng khi mang nghĩa: ô biểu tượng `StatCard` trung tính (bỏ sparkline – thẻ = nhãn · số · độ lệch "so với 30 ngày trước");
+  `.badge` = chấm màu + chữ trầm (chỉ `critical` chữ đỏ); "Upcoming runs"/"Top lanes" chỉ tô nhãn khi cần chú ý (Hôm nay / đúng hạn < 90%),
+  còn lại chữ `.when`; trạng thái chuyến chỉ "Trễ" có màu. Logo thanh bên, avatar, thẻ "Dữ liệu mẫu" bỏ gradient.
+- Dashboard: tiêu đề "Stock and transport overview" (bỏ lời chào theo giờ); `.dash-grid.is-fill` cho 2 thẻ cùng hàng cao bằng nhau,
+  biểu đồ `.chart-fill` giãn lấp chỗ trống; Logistics cost: 4 ô tổng thành 1 hàng trên, thanh bên dưới.
+- Inventory: bảng `table-inv` đệm gọn + cột Phân loại 1 dòng → vừa 1440px. Alerts: bỏ nhãn phân loại trùng ý với tiêu đề cảnh báo.
+- Tiêu đề/câu ngắn không có dấu chấm cuối (đã sửa hero trang chủ + PHRASES tương ứng).
+
 ## Nút dịch EN | VI (2026-12-01, `core/i18n.ts`, `state/lang.ts`, `components/{LangToggle,Translator}.tsx`)
 - Nút EN | VI ở nav trang chủ, thanh trên các trang nghiệp vụ và góc phải trang Login; lựa chọn lưu ở `stockwise.lang`. Chỉ dịch chữ nằm trong phần tử `lang="en"` (nội dung nghiệp vụ tiếng Việt giữ nguyên); `translate="no"` thì bỏ qua.
 - Dịch bằng TỪ ĐIỂN cố định, chạy trong trình duyệt, không gọi dịch vụ ngoài: cụm khớp nguyên văn (`PHRASES`) → mẫu có số (`PATTERNS`) → dịch từng đoạn quanh ` | ` / ` · ` → `GLOSSARY`. KHÔNG dịch được thì giữ nguyên tiếng Anh; từ chuyên ngành/tên trang (`KEEP`: SKU, FIFO, ROP, DOH, Air/Road/Sea, Dashboard…) không bao giờ bị dịch.

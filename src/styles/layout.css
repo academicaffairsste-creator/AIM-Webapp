@@ -133,13 +133,56 @@ kbd {
 
 /* Chân trang */
 .foot {
+  display: grid;
+  gap: 22px;
+  padding: 26px var(--gutter) max(32px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+.foot-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
-  padding: 26px var(--gutter) 40px;
-  border-top: 1px solid var(--line);
+}
+/* Hàng chứng nhận + logo: logo nằm dưới, bên phải */
+.foot-brand {
+  align-items: flex-end;
+  gap: 24px 40px;
+}
+.foot-badges img {
+  display: block;
+  height: 64px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.foot-logo {
+  margin-left: auto;
+}
+.foot-logo img {
+  display: block;
+  height: 56px;
+  width: auto;
+}
+/* Ảnh theo chế độ: bản -light (xanh đậm) trên nền sáng, bản -dark (trắng) trên nền tối */
+.foot .only-dark,
+:root[data-theme='dark'] .foot .only-light {
+  display: none;
+}
+:root[data-theme='dark'] .foot .only-dark {
+  display: block;
+}
+/* Trong các trang nghiệp vụ: chân trang nằm cuối vùng nội dung */
+.foot-compact {
+  margin-top: 40px;
+  padding: 22px 0 8px;
+}
+.foot-compact .foot-badges img {
+  height: 52px;
+}
+.foot-compact .foot-logo img {
+  height: 48px;
 }
 .foot-left {
   display: inline-flex;

@@ -70,14 +70,14 @@ export default function Home() {
             </span>
           </p>
           <h1 id="hero-title" className="hero-title">
-            Cargo keeps moving.
+            Cargo keeps moving
             <br />
-            Business keeps growing.
+            Business keeps growing
           </h1>
           <p className="hero-sub">
             Inventory control and smart alerts
             <br />
-            for FMCG supply chains, from warehouse to shelf.
+            for FMCG supply chains, from warehouse to shelf
           </p>
           <span className="hero-rule" aria-hidden="true" />
         </div>
