@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-26T12:00:34.518Z",
+  "generated_at": "2026-12-21T09:12:53.189Z",
   "source": "web app – đồng bộ từ trình duyệt",
   "model": "star schema – dim_* (mô tả) / fact_* (sự kiện); khoá nối *_key",
   "tables": [
     {
       "file": "dim_date.csv",
       "kind": "dim",
-      "rows": 207,
+      "rows": 214,
       "columns": [
         "date_key",
         "date",
@@ -103,7 +103,7 @@
     {
       "file": "fact_inventory_movement.csv",
       "kind": "fact",
-      "rows": 15198,
+      "rows": 15209,
       "columns": [
         "movement_id",
         "date_key",
@@ -121,7 +121,7 @@
     {
       "file": "fact_purchase.csv",
       "kind": "fact",
-      "rows": 615,
+      "rows": 613,
       "columns": [
         "purchase_line_id",
         "date_key",
@@ -140,7 +140,7 @@
     {
       "file": "fact_shipment.csv",
       "kind": "fact",
-      "rows": 1147,
+      "rows": 1154,
       "columns": [
         "shipment_id",
         "mode_key",
@@ -160,7 +160,7 @@
     {
       "file": "fact_shipment_cost.csv",
       "kind": "fact",
-      "rows": 6776,
+      "rows": 6819,
       "columns": [
         "shipment_id",
         "cost_type",
