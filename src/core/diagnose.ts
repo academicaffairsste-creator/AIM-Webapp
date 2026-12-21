@@ -12,6 +12,7 @@
 import type { Settings, SkuMetrics } from './types'
 import type { Totals } from './engine'
 import { addDays, diffDays, fmtInt, fmtMoney, fmtNum, iso, parseISO } from './format'
+import { deepen } from './deepen'
 import { costBreakdown, inRange, LANES, laneName, laneStats, MODE_LABEL, MODES, summarize, type Mode, type Shipment } from './logistics'
 
 // ---------- Kiểu dữ liệu ----------
@@ -31,6 +32,13 @@ export type ChartSpec =
 
 export type Severity = 'bad' | 'watch' | 'ok'
 
+export interface Act {
+  when: '48h' | '7d' | '30d'
+  owner: string
+  text: string
+  kpi: string
+}
+
 export interface DiagNode {
   id: string
   level: number // 1 = vấn đề ở cấp tổng, 2.. = các lần breakdown
@@ -45,6 +53,8 @@ export interface DiagNode {
   link?: string // mối liên hệ với biểu đồ trước đó ({{prev}} / {{this}} được thay bằng số hình)
   stop?: string // lý do dừng breakdown (chỉ ở nút lá)
   action?: string // hành động đề xuất (nút lá)
+  sections?: { h: string; body: string[] }[] // diễn giải sâu (do deepen.ts thêm)
+  acts?: Act[] // kế hoạch hành động có người phụ trách / thời hạn / chỉ tiêu
   children: DiagNode[]
 }
 
@@ -56,6 +66,7 @@ export interface Issue {
   impact: number // quy đổi VND để xếp hạng
   headline: string
   root: DiagNode
+  conclusion?: { h: string; body: string[] }[]
 }
 
 export interface DiagInput {
@@ -80,6 +91,7 @@ export interface Diagnosis {
   modeLabel: string
   focus: Topic[]
   overview: Overview
+  links: { h: string; body: string[] }[] // mối liên hệ giữa các vấn đề
   issues: Issue[] // đã xếp theo mức nghiêm trọng, rồi quy mô ảnh hưởng
   stages: string[] // nhật ký các bước đã chạy (hiển thị khi chờ)
 }
@@ -864,11 +876,15 @@ export function runDiagnosis(inp: DiagInput, focus: Topic[]): Diagnosis {
   if (focus.includes('LOGISTICS')) add('Phân rã chi phí: khối lượng và đơn giá, phương thức, tuyến, loại phí; kiểm tra giao trễ', () => logistics(inp))
   issues.sort((a, b) => sevRank[a.severity] - sevRank[b.severity] || b.impact - a.impact)
   stages.push('Xếp hạng vấn đề theo mức nghiêm trọng và quy mô ảnh hưởng')
+  const ov = overview(inp, issues)
+  const { links, overviewNote } = deepen(inp, issues, { chart: ov.chart, notes: ov.chartNote })
+  if (overviewNote) ov.chartNote.push(overviewNote)
   return {
     asOf: inp.asOf,
     modeLabel: inp.mode === 'ALL' ? 'All modes' : MODE_LABEL[inp.mode],
     focus,
-    overview: overview(inp, issues),
+    overview: ov,
+    links,
     issues,
     stages,
   }
