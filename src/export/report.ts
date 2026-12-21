@@ -43,8 +43,8 @@ function rich(s: string, size = 9.5, color: string = C.text, onDark = false): It
   while ((m = re.exec(clean))) {
     if (m.index > last) runs.push({ text: clean.slice(last, m.index) })
     if (m[1] !== undefined) runs.push({ text: m[1], bold: true, color: onDark ? C.white : C.ink })
-    else if (m[2] !== undefined) runs.push({ text: ` ${m[2]} `, bold: true, color: onDark ? C.dark : C.white, background: onDark ? C.white : C.dark })
-    else runs.push({ text: ` ${m[3]} `, bold: true, color: C.ink, background: onDark ? C.g2 : C.g3 })
+    else if (m[2] !== undefined) runs.push({ text: m[2], bold: true, color: onDark ? C.white : C.ink })
+    else runs.push({ text: m[3], bold: true, color: onDark ? C.white : C.ink })
     last = m.index + m[0].length
   }
   if (last < clean.length) runs.push({ text: clean.slice(last) })
