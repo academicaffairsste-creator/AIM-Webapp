@@ -711,3 +711,149 @@ dialog.sheet.sheet-center.wide {
     justify-content: center;
   }
 }
+
+/* ---------- Analysis report: các bước ---------- */
+.rpt-steps {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;
+}
+.rpt-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 3px 12px 3px 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.rpt-steps li span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.rpt-steps li em {
+  font-style: normal;
+}
+.rpt-steps li.on {
+  border-color: var(--amber);
+  color: var(--text);
+  background: var(--accent-soft);
+}
+.rpt-steps li.done {
+  color: var(--soft);
+}
+.rpt-body {
+  display: grid;
+  gap: 12px;
+  max-height: min(58dvh, 560px);
+  overflow: auto;
+  align-content: start;
+}
+.rpt-focus,
+.rpt-tree,
+.rpt-tree ul,
+.rpt-log {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.rpt-focus {
+  display: grid;
+  gap: 8px;
+}
+.rpt-focus label,
+.rpt-node {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.rpt-focus label.on {
+  border-color: var(--amber);
+  background: var(--accent-soft);
+}
+.rpt-focus small,
+.rpt-node small {
+  display: block;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.rpt-focus input,
+.rpt-node input {
+  margin-top: 3px;
+}
+.rpt-pickbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rpt-tree {
+  display: grid;
+  gap: 4px;
+}
+.rpt-tree ul {
+  display: grid;
+  gap: 4px;
+  margin-top: 4px;
+}
+.rpt-node {
+  padding-top: 7px;
+  padding-bottom: 7px;
+  font-size: 13px;
+}
+.rpt-node.on {
+  background: var(--bg-2);
+}
+.rpt-sev {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  background: var(--muted);
+}
+.rpt-node.sev-bad .rpt-sev {
+  background: var(--bad, #d9534f);
+}
+.rpt-node.sev-watch .rpt-sev {
+  background: var(--amber);
+}
+.rpt-log {
+  display: grid;
+  gap: 8px;
+  padding: 8px 0;
+}
+.rpt-log li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.rpt-log li.now {
+  color: var(--text);
+}
+.rpt-dot {
+  width: 10px;
+  height: 10px;
+  margin: 0 2px;
+  border-radius: 50%;
+  background: var(--amber);
+}

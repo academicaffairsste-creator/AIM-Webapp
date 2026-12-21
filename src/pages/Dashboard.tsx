@@ -5,7 +5,7 @@ import { Card, ChartTip, ClassBadge } from '../components/ui'
 import { prefersReducedMotion } from '../components/feedback'
 import { ThemedImageSlot } from '../components/ImageSlot'
 import { ReportDialog } from '../components/ReportDialog'
-import type { ReportData } from '../export/report'
+import type { DiagInput } from '../core/diagnose'
 import { MiniCalendar } from '../components/MiniCalendar'
 import { pctChange, StatCard } from '../components/StatCard'
 import { AGE_BUCKETS, levelRank } from '../core/engine'
@@ -57,7 +57,7 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
   const { params, navigate } = useRoute()
   const [weeks, setWeeks] = useState(12)
   const [day, setDay] = useState<string | null>(null)
-  const [report, setReport] = useState<ReportData | null>(null) // ảnh chụp số liệu lúc mở hộp thoại → PDF không dựng lại mỗi lần vẽ
+  const [report, setReport] = useState<DiagInput | null>(null) // ảnh chụp số liệu lúc mở hộp thoại
   const animate = !prefersReducedMotion()
   const K = useIbcs()
   const now = today()
@@ -131,54 +131,8 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
   const outUpperStart = flow[0].out >= flow[0].in
   const outUpperEnd = flow[flow.length - 1].out >= flow[flow.length - 1].in
 
-  /** Gom số liệu đang hiển thị (đúng bộ lọc phương thức) thành dữ liệu báo cáo PDF – không có chiết khấu */
-  const openReport = () => {
-    const d = new Date()
-    const p2 = (n: number) => String(n).padStart(2, '0')
-    const orders = metrics.filter((m) => m.suggestOrder > 0 && m.class !== 'DEAD').toSorted((a, b) => b.suggestOrder * b.product.cost - a.suggestOrder * a.product.cost)
-    const alerts = metrics
-      .flatMap((m) => m.alerts.map((a) => ({ m, a })))
-      .toSorted((x, y) => levelRank[x.a.level] - levelRank[y.a.level] || y.m.value - x.m.value)
-    setReport({
-      mode: mode === 'ALL' ? 'All modes' : MODE_LABEL[mode],
-      generated: `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`,
-      asOf: fmtDate(iso(now)),
-      inv: {
-        value: t.value,
-        skus: t.skus,
-        doh: t.doh,
-        turnover: t.turnover,
-        counts: { FAST: t.counts.FAST, MEDIUM: t.counts.MEDIUM, SLOW: t.counts.SLOW, DEAD: t.counts.DEAD },
-        ageLabels: AGE_BUCKETS,
-        ageBuckets: t.ageBuckets,
-        cats: catData,
-        slowThreshold: settings.slowTurnover,
-      },
-      tr: {
-        shipments: S.shipments,
-        prevShipments: P.shipments,
-        units: S.units,
-        cost: S.cost,
-        prevCost: P.cost,
-        onTime: S.onTime,
-        costPerUnit: S.costPerUnit,
-        costPct: S.value ? (S.cost / S.value) * 100 : 0,
-        flow: flow.map((r) => ({ label: r.label, in: r.in, out: r.out })),
-        costRows: costRows.map((c) => ({ label: c.label, cur: c.cur, prev: c.prev })),
-        lanes: lanes.map((l) => ({ name: laneName(l.lane), shipments: l.shipments, units: l.units, onTime: l.onTime })),
-      },
-      al: {
-        critical: t.critical,
-        warning: t.warning,
-        criticalAlerts: alerts.filter((x) => x.a.level === 'critical').length,
-        warningAlerts: alerts.filter((x) => x.a.level === 'warning').length,
-        priority: alerts.slice(0, 7).map(({ m, a }) => ({ name: m.product.name, sku: m.product.sku, title: a.title, action: a.action, level: a.level })),
-        reorderN: orders.length,
-        reorderValue: t.suggestValue,
-        reorder: orders.slice(0, 6).map((m) => ({ name: m.product.name, supplier: m.product.supplier, onHand: m.onHand, rop: m.reorderPoint, qty: m.suggestOrder, unit: m.product.unit, value: m.suggestOrder * m.product.cost })),
-      },
-    })
-  }
+  /** Đưa dữ liệu thô (đúng bộ lọc phương thức) cho engine chẩn đoán – không có chiết khấu */
+  const openReport = () => setReport({ asOf: iso(now), mode, totals: t, metrics, settings, ships, ageLabels: AGE_BUCKETS })
 
   return (
     <div className="dash">
@@ -513,7 +467,7 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
         Kỳ phân tích tồn kho {settings.windowDays} ngày · mức phục vụ {fmtNum(settings.serviceLevel * 100, 1)}%. Số liệu vận tải là dữ liệu mẫu suy ra từ phiếu nhập/xuất.
       </p>
 
-      {report ? <ReportDialog data={report} onClose={() => setReport(null)} /> : null}
+      {report ? <ReportDialog input={report} onClose={() => setReport(null)} /> : null}
     </div>
   )
 }

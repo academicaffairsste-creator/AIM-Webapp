@@ -100,13 +100,16 @@ Quy ước: `core/` không được import từ `state/`, `components/`, `pages/
 - Inventory: bảng `table-inv` đệm gọn + cột Phân loại 1 dòng → vừa 1440px. Alerts: bỏ nhãn phân loại trùng ý với tiêu đề cảnh báo.
 - Tiêu đề/câu ngắn không có dấu chấm cuối (đã sửa hero trang chủ + PHRASES tương ứng).
 
-## Báo cáo phân tích PDF (2026-12-21, `export/report.ts`, `components/ReportDialog.tsx`)
-- Nút **Analysis report** ở hàng bộ lọc Dashboard → hộp thoại xem trước PDF 5 trang (iframe blob, chuyển trang bằng `#page=n`) → nút Tải PDF.
-  Số liệu là ảnh chụp lúc mở (`openReport` trong Dashboard, theo bộ lọc phương thức hiện tại); KHÔNG có dữ liệu chiết khấu → an toàn cho mọi vai trò.
-- Bố cục theo `design/repot - template/Template (15).pdf` (A4 dọc, đen–trắng–xám, tiêu đề hai tông, bìa khối đen, ô số liệu nền đen, trang 4 tối toàn trang):
-  Bìa · Executive Summary · Inventory Health · Transport & Cost · Alerts & Actions. Mọi thứ đặt theo toạ độ tuyệt đối (pt) trong `report.ts`; chỉ màu xanh/đỏ cho độ lệch (IBCS).
-- Font Roboto của pdfmake KHÔNG có ký tự → (hàm `safe` đã đổi thành –); thêm ký tự lạ phải thử render. Muốn đổi font giống mẫu hơn (grotesque đậm) phải nhúng thêm TTF có dấu tiếng Việt.
-- Kiểm tra: trang tạm trong public/ import `/src/export/report.ts`, dựng PDF với số liệu giả, in base64 ra DOM (`--dump-dom`), giải mã rồi render bằng PyMuPDF (xoá trang tạm sau khi dùng).
+## Báo cáo phân tích PDF (2026-12-21, `core/diagnose.ts`, `export/report.ts`, `components/ReportDialog.tsx`)
+- Nút **Analysis report** ở hàng bộ lọc Dashboard → hộp thoại 4 bước: **Choose focus** (chọn định hướng: vốn đọng hàng chậm / nguy cơ thiếu hàng / tuổi tồn & hạn dùng / chi phí & giao hàng) →
+  **Analyze** (hiện nhật ký các bước) → **Choose findings** (cây đầu mục có checkbox, chọn con kéo cha, chọn cha kéo con) → **Preview** + Tải PDF. Chưa chọn đầu mục thì không dựng/tải được.
+- Engine `core/diagnose.ts` là LOGIC THUẦN theo QUY TẮC (KHÔNG phải LLM, không gọi dịch vụ ngoài; UI có ghi rõ). Đi từ tổng quan → vấn đề ở cấp tổng → breakdown (nhóm hàng/NCC/phương thức/tuyến/SKU/loại phí)
+  vào phần đóng góp lớn nhất, DỪNG khi phân bố phẳng hoặc tới cấp SKU/loại phí (ghi lý do dừng + hành động), rồi mới sang vấn đề khác. Muốn dùng LLM thật → cần backend (vd. Supabase edge function), chưa có.
+- Chuỗi văn bản dùng ký hiệu: `**đậm**`, `!!vấn đề nghiêm trọng!!` (chữ trắng nền đen), `[[chỉ số cần xem kỹ]]` (nền xám); `link` có {{prev}}/{{this}} = số hình để nêu mối liên hệ giữa hai biểu đồ.
+- PDF (`report.ts`) dạng TÀI LIỆU chảy (không toạ độ tuyệt đối trừ bìa): Bìa · Executive Summary · mỗi vấn đề một chương · Action Plan. Chữ nhiều hơn biểu đồ; mỗi biểu đồ có "Nhận định"; nhiều biểu đồ có "Mối liên hệ".
+  Dữ liệu vào là `DiagInput` (Dashboard.openReport); KHÔNG có chiết khấu → an toàn cho mọi vai trò. Màu đen–trắng–xám theo `design/repot - template/Template (15).pdf` (file này KHÔNG commit: mẫu Canva bên thứ ba, repo công khai).
+- Font Roboto của pdfmake KHÔNG có ký tự → và ■ (hàm `plain` đổi → thành –); thêm ký tự lạ phải thử render.
+- Kiểm tra: trang tạm trong public/ import engine + `/src/export/report.ts` với dữ liệu seed, in base64 ra DOM (`--dump-dom`), giải mã rồi render bằng PyMuPDF (xoá trang tạm sau khi dùng).
 
 ## Nút dịch EN | VI (2026-12-01, `core/i18n.ts`, `state/lang.ts`, `components/{LangToggle,Translator}.tsx`)
 - Nút EN | VI ở nav trang chủ, thanh trên các trang nghiệp vụ và góc phải trang Login; lựa chọn lưu ở `stockwise.lang`. Chỉ dịch chữ nằm trong phần tử `lang="en"` (nội dung nghiệp vụ tiếng Việt giữ nguyên); `translate="no"` thì bỏ qua.
