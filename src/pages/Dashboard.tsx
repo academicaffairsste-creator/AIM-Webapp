@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
 import { LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { ArrowRight, Boxes, Clock3, Layers, Package, Plane, RefreshCw, Ship, Truck, Wallet, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Boxes, Clock3, FileText, Layers, Package, Plane, RefreshCw, Ship, Truck, Wallet, type LucideIcon } from 'lucide-react'
 import { Card, ChartTip, ClassBadge } from '../components/ui'
 import { prefersReducedMotion } from '../components/feedback'
 import { ThemedImageSlot } from '../components/ImageSlot'
+import { ReportDialog } from '../components/ReportDialog'
+import type { ReportData } from '../export/report'
 import { MiniCalendar } from '../components/MiniCalendar'
 import { pctChange, StatCard } from '../components/StatCard'
 import { AGE_BUCKETS, levelRank } from '../core/engine'
@@ -55,6 +57,7 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
   const { params, navigate } = useRoute()
   const [weeks, setWeeks] = useState(12)
   const [day, setDay] = useState<string | null>(null)
+  const [report, setReport] = useState<ReportData | null>(null) // ảnh chụp số liệu lúc mở hộp thoại → PDF không dựng lại mỗi lần vẽ
   const animate = !prefersReducedMotion()
   const K = useIbcs()
   const now = today()
@@ -108,7 +111,7 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
     for (const r of runs) add(r.depart, r.mode)
     return m
   }, [ships, runs])
-  const upcoming = (day ? runs.filter((r) => r.depart === day) : runs).slice(0, 6)
+  const upcoming = (day ? runs.filter((r) => r.depart === day) : runs).slice(0, 5)
   const dayShips = day ? ships.filter((s) => s.depart === day) : []
 
   // Sức khỏe tồn kho (giữ các chỉ số cũ)
@@ -127,6 +130,55 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
   // đường nào nằm trên ở điểm đầu/cuối → nhãn của nó đặt phía trên, đường kia phía dưới
   const outUpperStart = flow[0].out >= flow[0].in
   const outUpperEnd = flow[flow.length - 1].out >= flow[flow.length - 1].in
+
+  /** Gom số liệu đang hiển thị (đúng bộ lọc phương thức) thành dữ liệu báo cáo PDF – không có chiết khấu */
+  const openReport = () => {
+    const d = new Date()
+    const p2 = (n: number) => String(n).padStart(2, '0')
+    const orders = metrics.filter((m) => m.suggestOrder > 0 && m.class !== 'DEAD').toSorted((a, b) => b.suggestOrder * b.product.cost - a.suggestOrder * a.product.cost)
+    const alerts = metrics
+      .flatMap((m) => m.alerts.map((a) => ({ m, a })))
+      .toSorted((x, y) => levelRank[x.a.level] - levelRank[y.a.level] || y.m.value - x.m.value)
+    setReport({
+      mode: mode === 'ALL' ? 'All modes' : MODE_LABEL[mode],
+      generated: `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`,
+      asOf: fmtDate(iso(now)),
+      inv: {
+        value: t.value,
+        skus: t.skus,
+        doh: t.doh,
+        turnover: t.turnover,
+        counts: { FAST: t.counts.FAST, MEDIUM: t.counts.MEDIUM, SLOW: t.counts.SLOW, DEAD: t.counts.DEAD },
+        ageLabels: AGE_BUCKETS,
+        ageBuckets: t.ageBuckets,
+        cats: catData,
+        slowThreshold: settings.slowTurnover,
+      },
+      tr: {
+        shipments: S.shipments,
+        prevShipments: P.shipments,
+        units: S.units,
+        cost: S.cost,
+        prevCost: P.cost,
+        onTime: S.onTime,
+        costPerUnit: S.costPerUnit,
+        costPct: S.value ? (S.cost / S.value) * 100 : 0,
+        flow: flow.map((r) => ({ label: r.label, in: r.in, out: r.out })),
+        costRows: costRows.map((c) => ({ label: c.label, cur: c.cur, prev: c.prev })),
+        lanes: lanes.map((l) => ({ name: laneName(l.lane), shipments: l.shipments, units: l.units, onTime: l.onTime })),
+      },
+      al: {
+        critical: t.critical,
+        warning: t.warning,
+        criticalAlerts: alerts.filter((x) => x.a.level === 'critical').length,
+        warningAlerts: alerts.filter((x) => x.a.level === 'warning').length,
+        priority: alerts.slice(0, 7).map(({ m, a }) => ({ name: m.product.name, sku: m.product.sku, title: a.title, action: a.action, level: a.level })),
+        reorderN: orders.length,
+        reorderValue: t.suggestValue,
+        reorder: orders.slice(0, 6).map((m) => ({ name: m.product.name, supplier: m.product.supplier, onHand: m.onHand, rop: m.reorderPoint, qty: m.suggestOrder, unit: m.product.unit, value: m.suggestOrder * m.product.cost })),
+      },
+    })
+  }
 
   return (
     <div className="dash">
@@ -179,6 +231,9 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
           })}
         </div>
         <span className="muted small">30 ngày gần nhất · dữ liệu vận tải mẫu</span>
+        <button type="button" className="btn sm dash-report" onClick={openReport}>
+          <FileText size={15} aria-hidden="true" /> <span lang="en">Analysis report</span>
+        </button>
       </div>
 
       {/* ---------- 4 thẻ chỉ số ---------- */}
@@ -200,9 +255,10 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
         )}
       </div>
 
-      {/* ---------- Dòng hàng + chuyến sắp chạy ---------- */}
-      <div className="dash-grid is-fill">
-        <Card
+      {/* ---------- Hai cột so le: mỗi cột xếp thẻ nối tiếp, thẻ cuối giãn để hai cột cao bằng nhau (không còn ô trống) ---------- */}
+      <div className="dash-cols">
+        <div className="dash-col">
+          <Card
           title="Goods flow"
           sub={ibcsSub('Units per week', 'AC', modeName)}
           right={
@@ -231,34 +287,7 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
           </div>
         </Card>
 
-        <Card title="Upcoming runs" sub={day ? `Departures on ${fmtDate(day)}` : `Next departures · ${modeName}`} right={day ? <button className="link-btn" onClick={() => setDay(null)}>Bỏ chọn ngày</button> : null}>
-          <ul className="task-list">
-            {upcoming.map((r) => {
-              const Icon = MODE_ICON[r.mode]
-              const inDays = diffDays(parseISO(r.depart), now)
-              return (
-                <li key={r.id} className="task">
-                  <span className={`task-dot m-${r.mode}`} aria-hidden="true">
-                    <Icon size={14} />
-                  </span>
-                  <div className="task-body">
-                    <b>{laneName(r.lane)}</b>
-                    <small>
-                      {MODE_LABEL[r.mode]} · {WEEKDAY.format(parseISO(r.depart))} · ~{fmtInt(r.units)} đv
-                    </small>
-                  </div>
-                  <span className={inDays <= 0 ? 'pill tone-warn' : 'when'}>{inDays <= 0 ? 'Hôm nay' : inDays === 1 ? 'Ngày mai' : `${inDays} ngày`}</span>
-                </li>
-              )
-            })}
-            {upcoming.length === 0 ? <li className="empty">Không có chuyến lên lịch{day ? ' trong ngày này' : ''}.</li> : null}
-          </ul>
-        </Card>
-      </div>
-
-      {/* ---------- Chi phí + lịch ---------- */}
-      <div className="dash-grid is-fill">
-        <Card title="Logistics cost breakdown" sub={ibcsSub('VND', 'AC last 30 days', 'Δ vs. previous 30 days', modeName)}>
+          <Card title="Logistics cost breakdown" sub={ibcsSub('VND', 'AC last 30 days', 'Δ vs. previous 30 days', modeName)}>
           <div className="cost-wrap">
             <dl className="cost-total">
               <div>
@@ -295,26 +324,7 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
           {mode === 'ALL' ? <p className="muted small" style={{ marginTop: 12 }}>ΔPP = so với 30 ngày trước (xanh = giảm chi phí, đỏ = tăng). Chọn Air, Road hoặc Sea để xem từng loại phí.</p> : <p className="muted small" style={{ marginTop: 12 }}>ΔPP = so với 30 ngày trước (xanh = giảm chi phí, đỏ = tăng).</p>}
         </Card>
 
-        <Card title="Schedule" sub="Chấm màu = ngày có chuyến · chọn ngày để xem">
-          <MiniCalendar today={now} marks={marks} selected={day} onSelect={setDay} />
-          <div className="legend-row" aria-hidden="true" style={{ marginTop: 12 }}>
-            {MODES.map((m) => (
-              <span key={m}>
-                <i className={`m-${m}`} /> {MODE_LABEL[m]}
-              </span>
-            ))}
-          </div>
-          {day && dayShips.length ? (
-            <p className="muted small" style={{ marginTop: 8 }}>
-              {dayShips.length} chuyến đã khởi hành ngày {fmtDate(day)} · {fmtInt(dayShips.reduce((a, s) => a + s.units, 0))} đv
-            </p>
-          ) : null}
-        </Card>
-      </div>
-
-      {/* ---------- Chuyến gần đây + tuyến ---------- */}
-      <div className="dash-grid">
-        <Card title="Recent shipments" sub={modeName === 'all modes' ? 'Latest departures across all modes' : `Latest ${modeName} departures`}>
+          <Card title="Recent shipments" sub={modeName === 'all modes' ? 'Latest departures across all modes' : `Latest ${modeName} departures`}>
           <div className="table-wrap" tabIndex={0} role="region" aria-label="Chuyến gần đây">
             <table className="table-compact">
               <thead>
@@ -364,8 +374,49 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
             </table>
           </div>
         </Card>
+        </div>
+        <div className="dash-col">
+          <Card title="Upcoming runs" sub={day ? `Departures on ${fmtDate(day)}` : `Next departures · ${modeName}`} right={day ? <button className="link-btn" onClick={() => setDay(null)}>Bỏ chọn ngày</button> : null}>
+          <ul className="task-list">
+            {upcoming.map((r) => {
+              const Icon = MODE_ICON[r.mode]
+              const inDays = diffDays(parseISO(r.depart), now)
+              return (
+                <li key={r.id} className="task">
+                  <span className={`task-dot m-${r.mode}`} aria-hidden="true">
+                    <Icon size={14} />
+                  </span>
+                  <div className="task-body">
+                    <b>{laneName(r.lane)}</b>
+                    <small>
+                      {MODE_LABEL[r.mode]} · {WEEKDAY.format(parseISO(r.depart))} · ~{fmtInt(r.units)} đv
+                    </small>
+                  </div>
+                  <span className={inDays <= 0 ? 'pill tone-warn' : 'when'}>{inDays <= 0 ? 'Hôm nay' : inDays === 1 ? 'Ngày mai' : `${inDays} ngày`}</span>
+                </li>
+              )
+            })}
+            {upcoming.length === 0 ? <li className="empty">Không có chuyến lên lịch{day ? ' trong ngày này' : ''}.</li> : null}
+          </ul>
+        </Card>
 
-        <Card title="Top lanes" sub="Last 90 days · by volume">
+          <Card title="Schedule" sub="Chấm màu = ngày có chuyến · chọn ngày để xem">
+          <MiniCalendar today={now} marks={marks} selected={day} onSelect={setDay} />
+          <div className="legend-row" aria-hidden="true" style={{ marginTop: 12 }}>
+            {MODES.map((m) => (
+              <span key={m}>
+                <i className={`m-${m}`} /> {MODE_LABEL[m]}
+              </span>
+            ))}
+          </div>
+          {day && dayShips.length ? (
+            <p className="muted small" style={{ marginTop: 8 }}>
+              {dayShips.length} chuyến đã khởi hành ngày {fmtDate(day)} · {fmtInt(dayShips.reduce((a, s) => a + s.units, 0))} đv
+            </p>
+          ) : null}
+        </Card>
+
+          <Card title="Top lanes" sub="Last 90 days · by volume">
           <ul className="lane-list">
             {lanes.map((l) => (
               <li key={l.lane}>
@@ -383,6 +434,7 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
             ))}
           </ul>
         </Card>
+        </div>
       </div>
 
       {/* ---------- Theo vai trò: chiết khấu (Admin, Thu mua) hoặc vận hành kho (Thủ kho – không thấy chiết khấu) ---------- */}
@@ -401,7 +453,7 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
         </a>
       </div>
 
-      <div className="dash-grid">
+      <div className="dash-grid is-fill">
         <Card title="Portfolio mix by movement speed" sub={ibcsSub('% of SKUs', 'AC', `${t.skus} SKUs`)}>
           {/* IBCS – thanh 100%: 4 phân đoạn thang xám, thứ tự cố định, % trong đoạn, tên phía trên */}
           <IbcsStack100 ariaLabel="Cơ cấu SKU theo tốc độ luân chuyển" parts={CLASSES.map((c) => ({ key: c, label: CLASS_NAME[c], value: t.counts[c], extra: String(t.counts[c]) }))} />
@@ -460,6 +512,8 @@ export default function Dashboard({ go }: { go: (p: PageKey, sku?: string) => vo
       <p className="muted small">
         Kỳ phân tích tồn kho {settings.windowDays} ngày · mức phục vụ {fmtNum(settings.serviceLevel * 100, 1)}%. Số liệu vận tải là dữ liệu mẫu suy ra từ phiếu nhập/xuất.
       </p>
+
+      {report ? <ReportDialog data={report} onClose={() => setReport(null)} /> : null}
     </div>
   )
 }

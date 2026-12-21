@@ -61,7 +61,7 @@ export function DiscountSection({ txns, products }: { txns: Txn[]; products: Pro
   return (
     <>
       <SecHead kicker="Purchasing" title="Purchase discounts" />
-      <div className="dash-grid">
+      <div className="dash-grid is-fill">
         <Card title="Discount trend" sub={ibcsSub('VND (columns), % (line)', 'AC', 'last 12 weeks')}>
           <dl className="cost-total mini-stats">
             <div>
@@ -81,7 +81,7 @@ export function DiscountSection({ txns, products }: { txns: Txn[]; products: Pro
               <dd>{fmtInt(sum.receipts)}</dd>
             </div>
           </dl>
-          <div className="ibcs-chart" style={{ height: 270 }} role="img" aria-label={`Chiết khấu 12 tuần; tuần gần nhất ${fmtMoney(last.discount)} đồng, tỉ lệ ${fmtNum(last.rate, 1)}%.`}>
+          <div className="ibcs-chart chart-fill" role="img" aria-label={`Chiết khấu 12 tuần; tuần gần nhất ${fmtMoney(last.discount)} đồng, tỉ lệ ${fmtNum(last.rate, 1)}%.`}>
             <ResponsiveContainer>
               <ComposedChart data={trend} margin={{ left: 8, right: 76, top: 18, bottom: 0 }}>
                 <XAxis dataKey="label" tickLine={false} axisLine={{ stroke: K.axis, strokeWidth: 1 }} tick={{ fill: K.muted, fontSize: 11 }} />
@@ -192,11 +192,11 @@ export function WarehouseSection({ txns, products, metrics }: { txns: Txn[]; pro
   return (
     <>
       <SecHead kicker="Warehouse" title="Warehouse operations" />
-      <div className="dash-grid">
+      <div className="dash-grid is-fill">
         <Card title="Slips per day" sub={ibcsSub('Slip lines', 'AC', `last 14 days · ${fmtInt(totIn)} in · ${fmtInt(totOut)} out`)}>
           {/* IBCS – cột xếp chồng: đoạn lớn (Xuất) ở gốc màu đậm, Nhập nhạt phía trên, viền mảnh màu nền,
               tổng in đậm trên đỉnh, tên phân đoạn gắn ở mép phải cột cuối; không trục Y, không chú giải */}
-          <div className="ibcs-chart" style={{ height: 260 }} role="img" aria-label={`Số dòng phiếu 14 ngày: ${totIn} nhập, ${totOut} xuất.`}>
+          <div className="ibcs-chart chart-fill" role="img" aria-label={`Số dòng phiếu 14 ngày: ${totIn} nhập, ${totOut} xuất.`}>
             <ResponsiveContainer>
               <BarChart data={daily} margin={{ left: 4, right: 52, top: 22, bottom: 0 }} barCategoryGap="22%">
                 <XAxis dataKey="label" tickLine={false} axisLine={{ stroke: K.axis, strokeWidth: 1 }} tick={{ fill: K.muted, fontSize: 11 }} interval={0} />

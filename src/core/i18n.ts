@@ -62,6 +62,7 @@ export const PHRASES: Record<string, string> = {
   // --- Dashboard
   'Stock and transport overview': 'Tổng quan tồn kho và vận tải',
   'Stock value, turnover and shipments across Air, Road and Sea': 'Giá trị tồn, vòng quay và chuyến hàng theo Air, Road và Sea',
+  'Analysis report': 'Báo cáo phân tích',
   'Goods flow': 'Dòng hàng',
   'Units per week': 'Số đơn vị mỗi tuần',
   'Upcoming runs': 'Các chuyến sắp chạy',

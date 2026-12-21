@@ -627,3 +627,87 @@ dialog.sheet.sheet-center.wide {
   gap: 6px;
   white-space: nowrap;
 }
+
+/* ---------- Hộp thoại Analysis report: xem trước PDF 5 trang rồi tải ---------- */
+.dash-report {
+  margin-left: auto;
+}
+.rpt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.rpt-head h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+.rpt-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rpt-pages button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg-2);
+  color: var(--soft);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.rpt-pages button span {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.rpt-pages button.on {
+  border-color: var(--amber);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.rpt-view {
+  height: min(66dvh, 720px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-2);
+  overflow: hidden;
+  display: grid;
+}
+.rpt-view iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.rpt-view .empty {
+  align-self: center;
+  justify-self: center;
+}
+.rpt-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.rpt-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  .rpt-view {
+    height: 56dvh;
+  }
+  .rpt-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .rpt-actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
